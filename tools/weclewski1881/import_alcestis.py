@@ -196,9 +196,23 @@ def build_body(body: etree._Element, lines: list[str], cards: list[tuple[int, st
             text = "(" + text if not text.startswith("(") else text
             if not text.endswith(")"):
                 text += ")"
+        if text.startswith("(") and ")" in text:
+            close = text.index(")")
+            target = current_sp if current_sp is not None else translation
+            etree.SubElement(target, q("stage")).text = text[: close + 1]
+            current_lg = None
+            text = text[close + 1 :].lstrip(" .,;:*-—")
+            if not text:
+                continue
+        if re.match(r"^[({](?:Wstęp|Prolog|Parodos|Epejsodion|Stasimon|Exodos|Kommos)\b", text, re.I):
+            flush_stage()
+            target = current_sp if current_sp is not None else translation
+            etree.SubElement(target, q("stage")).text = text
+            current_lg = None
+            continue
         if text.startswith("(") or in_stage:
             stage_buffer.append(text)
-            in_stage = not text.endswith(")")
+            in_stage = not bool(re.search(r"\)[.,;:]?$", text))
             if not in_stage:
                 flush_stage()
             continue
