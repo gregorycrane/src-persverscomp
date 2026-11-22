@@ -687,6 +687,17 @@
         "parse_mode": "poetry_cards",
         "card_anchor": "milestones",
         "lineno_sigil": "D."
+      },
+      "weclewski1881-pol1": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0006/tlg002/tlg0006.tlg002.weclewski1881-pol1.xml",
+        "label": "Polish (Zygmunt Węclewski, 1881) (OCR draft)",
+        "class": "polish-text",
+        "parse_mode": "poetry_cards",
+        "card_anchor": "milestones",
+        "source_version": "perseus-grc2",
+        "source_certainty": "editorial",
+        "source_note": "Murray card alignment transferred conservatively from the reviewed Donner Alcestis alignment; source line numbers are not treated as Murray line numbers.",
+        "require_full_card_coverage": true
       }
     },
     "commentaries": {},
