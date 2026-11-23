@@ -13,9 +13,11 @@ from __future__ import annotations
 
 import argparse
 import re
+import unicodedata
 from pathlib import Path
 
 from lxml import etree
+from realign_cards import align_corresp_to_greek, realign_document, relocate_cards_from_corresp
 
 
 TEI = "http://www.tei-c.org/ns/1.0"
@@ -59,6 +61,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("ocr", type=Path)
     p.add_argument("donner", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--greek", type=Path)
     return p.parse_args()
 
 
@@ -87,11 +90,24 @@ def source_slice(raw: str) -> tuple[list[str], list[str]]:
 
 
 def speaker_line(text: str) -> tuple[str, str | None] | None:
+    def key(value: str) -> str:
+        value = unicodedata.normalize("NFKD", value)
+        return "".join(ch.lower() for ch in value if ch.isalnum() and not unicodedata.combining(ch))
+
+    def same_label(value: str, source: str) -> bool:
+        value_key, source_key = key(value), key(source)
+        return value_key == source_key or (
+            not any(ch.isdigit() for ch in source_key)
+            and value_key.replace("1", "l") == source_key
+        )
+
     for source, normalized in SPEAKERS.items():
-        if text in {source, source + ".", source + ","}:
+        if same_label(text.rstrip(".,*"), source):
             return normalized, None
-        if text.startswith(source + " (") and text.endswith(")"):
-            return normalized, text[len(source) + 1 :]
+        if "(" in text:
+            prefix, stage = text.split("(", 1)
+            if same_label(prefix, source) and re.fullmatch(r".*\)[.,]?", stage):
+                return normalized, "(" + stage.rstrip(".,")
     return None
 
 
@@ -318,8 +334,8 @@ def make_document(body_lines: list[str], note_lines: list[str], cards: list[tupl
         "Obvious OCR splits in speaker labels and three impossible printed line anchors are normalized; translation wording is otherwise unchanged."
     )
     etree.SubElement(encoding, q("p")).text = (
-        "Murray card milestones are transferred conservatively from the reviewed Donner Alcestis alignment. "
-        "They support navigation and do not assert equality between Węclewski and Murray line numbers."
+        "Murray card milestones are transferred through corresponding dramatic turns in the reviewed Donner Alcestis alignment, "
+        "with relative placement inside the same matched turn. Edition-local verse numbers are not used for alignment."
     )
     refs = etree.SubElement(encoding, q("refsDecl"), n="CTS")
     cite = etree.SubElement(
@@ -345,7 +361,11 @@ def make_document(body_lines: list[str], note_lines: list[str], cards: list[tupl
     etree.SubElement(revision, q("change"), when="2026-11-22").text = "Created Polish Alcestis OCR draft and aligned it to the perseus-grc2 reference cards."
 
     text = etree.SubElement(root, q("text"), {f"{{{XML}}}lang": "pol"})
-    body = etree.SubElement(text, q("body"), {f"{{{XML}}}base": URN})
+    body = etree.SubElement(
+        text,
+        q("body"),
+        {f"{{{XML}}}base": URN, "n": URN, f"{{{XML}}}lang": "pol"},
+    )
     build_body(body, body_lines, cards)
     back = etree.SubElement(text, q("back"))
     build_notes(back, note_lines)
@@ -357,6 +377,13 @@ def main() -> None:
     raw = args.ocr.read_text(encoding="utf-8")
     body_lines, note_lines = source_slice(raw)
     doc = make_document(body_lines, note_lines, card_map(args.donner))
+    if args.greek:
+        audit = align_corresp_to_greek(doc, args.greek)
+        if audit["unresolved"]:
+            raise ValueError(f"Unresolved Alcestis speeches: {audit['unresolved']}")
+        relocate_cards_from_corresp(doc, args.greek)
+    else:
+        realign_document(doc, args.donner)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     doc.write(str(args.output), encoding="UTF-8", xml_declaration=True, pretty_print=True)
 

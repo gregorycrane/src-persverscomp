@@ -6,9 +6,11 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 from lxml import etree
+from realign_cards import realign_document
 
 
 SERIES = {
@@ -63,6 +65,24 @@ def slice_between(raw: str, start: str, end: str) -> list[str]:
     return raw[a:b].splitlines()
 
 
+def complete_cards(base, cards: list[tuple[int, str, str]], greek: Path) -> list[tuple[int, str, str]]:
+    """Add supplemental canonical cards omitted by an older Donner guide."""
+    doc = etree.parse(str(greek))
+    labels = [m.get("n") for m in doc.xpath("//t:milestone[@unit='card']", namespaces={"t": base.TEI})]
+    present = {label for _, label, _ in cards}
+    numeric = sorted({int(m.group()) for label in labels if (m := re.match(r"\d+", label))})
+    for label in labels:
+        if label in present:
+            continue
+        match = re.fullmatch(r"(\d+)([a-z]+)", label)
+        if not match:
+            raise ValueError(f"Cannot infer range for missing canonical card {label}")
+        start, suffix = int(match.group(1)), match.group(2)
+        following = next(value for value in numeric if value > start)
+        cards.append((start, label, f"{label}-{following - 1}{suffix}"))
+    return sorted(cards, key=lambda row: (row[0], bool(re.search(r"[a-z]", row[1])), row[1]))
+
+
 def revise_document(base, doc: etree._ElementTree, cfg: dict, work: str, title: str) -> None:
     ns = {"t": base.TEI}
     year = cfg["year"]
@@ -83,8 +103,8 @@ def revise_document(base, doc: etree._ElementTree, cfg: dict, work: str, title: 
     for paragraph in doc.xpath("//t:encodingDesc/t:p", namespaces=ns):
         if "Murray card milestones" in (paragraph.text or ""):
             paragraph.text = (
-                f"Perseus reference-card milestones are transferred conservatively from the reviewed Donner {title} alignment. "
-                "They support navigation and do not assert equality between Węclewski and reference-edition line numbers."
+                f"Perseus reference-card milestones are transferred through corresponding dramatic turns in the reviewed Donner {title} alignment, "
+                "with relative placement inside the same matched turn. Edition-local verse numbers are not used for alignment."
             )
     translation = doc.xpath("//t:body/t:div[@type='translation']", namespaces=ns)[0]
     translation.set("n", urn)
@@ -129,7 +149,7 @@ def register(registry: dict, cfg: dict, work: str, output: Path) -> None:
         "card_anchor": "milestones",
         "source_version": "perseus-grc2",
         "source_certainty": "editorial",
-        "source_note": "Reference-card alignment transferred conservatively from the reviewed Donner alignment; source line numbers are not treated as Perseus reference line numbers.",
+        "source_note": "Reference cards are aligned through corresponding dramatic turns in the reviewed Donner translation, with relative placement inside the same matched turn; edition-local verse numbers are not used for alignment.",
         "require_full_card_coverage": True,
     }
 
@@ -162,8 +182,9 @@ def main() -> None:
         base.SPEAKERS = helpers.speaker_aliases(body, cast)
         donner = Path(registry[f"{tg}.{work}"]["translations"][f"donner{1854 if tg == 'tlg0085' else 1875}-deu1"]["path"])
         greek = Path(registry[f"{tg}.{work}"]["editions"]["perseus-grc2"]["path"])
-        cards = helpers.cards_for(base, donner, greek)
+        cards = complete_cards(base, helpers.cards_for(base, donner, greek), greek)
         doc = base.make_document(body, notes, cards)
+        realign_document(doc, donner)
         helpers.repair_structure(base, doc)
         revise_document(base, doc, cfg, work, title)
         directory = opts.grcnewxml / "data" / tg / work

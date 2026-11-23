@@ -12,6 +12,10 @@ from collections import Counter
 from pathlib import Path
 
 from lxml import etree
+from realign_cards import (
+    align_corresp_to_greek,
+    relocate_cards_from_corresp,
+)
 
 
 PLAYS = [
@@ -35,6 +39,130 @@ PLAYS = [
     ("tlg014", "Helen", "## p. 281 (#1237)", 1882),
     ("tlg008", "Suppliant Women", "## p. 365 (#1321)", 1882),
 ]
+
+# Manually audited against tlg0006.tlg017.perseus-grc2.  These are Greek
+# passage correspondences, not Węclewski's printed numbers or viewer cards.
+BACCHAE_CORRESP_OVERRIDES = {
+    # Consolidated choral odes and messenger entrance.
+    1: "64-169", 23: "370-432", 24: "434-450", 75: "519-575",
+    # The earthquake lyric is divided among half-choruses in Węclewski.
+    79: "582-584", 80: "585-590", 81: "590", 82: "591-593",
+    83: "594-595", 84: "596-599", 85: "600-603",
+    # Węclewski gives the line corresponding to 652 to Pentheus.
+    99: "652",
+    # Three canonical stanzas are a single Polish chorus turn.
+    160: "862-911",
+    # OCR/source typography combines alternating Pentheus/Dionysus lines.
+    187: "968-969", 188: "969b-970", 189: "970b", 191: "977-1023",
+    # The Agave/chorus lyric has divisions different from Murray's Greek.
+    215: "1179b", 216: "1180", 217: "1180", 218: "1181",
+    219: "1181b", 220: "1182", 221: "1182b-1183", 222: "1183",
+    223: "1184", 224: "1184b", 225: "1185-1187", 226: "1188",
+    227: "1189-1191", 228: "1192", 229: "1193", 230: "1193b",
+    231: "1194", 232: "1195", 233: "1195b", 234: "1196",
+    235: "1196", 236: "1197-1197b", 237: "1198",
+    238: "1198b-1199", 239: "1199", 240: "1200-1215",
+    # Węclewski assigns the alternating appeal to Agave rather than Cadmus.
+    289: "1344", 291: "1346", 293: "1348",
+    # This Polish Cadmus turn corresponds to Dionysus 1377-1378.
+    307: "1377-1378",
+}
+
+# Reviewed exceptions where Węclewski divides or combines dramatic turns
+# differently from the canonical Perseus Greek.  All values are canonical
+# Greek passages; the dictionary keys are generated Polish speech indices.
+EURIPIDES_CORRESP_OVERRIDES = {
+    "tlg001": {
+        198: "637", 199: "638-639", 200: "638-639", 201: "640",
+        202: "640b-641", 203: "642", 204: "643-648", 205: "649-653",
+        206: "654-655", 207: "656-662", 208: "663", 209: "664",
+        210: "665-668", 211: "669", 212: "669b", 213: "670",
+        214: "670b", 215: "671-672", 216: "672b", 217: "673-674",
+        218: "673b", 219: "674b", 220: "675", 221: "675b-677",
+        222: "678", 223: "679", 224: "680-681", 225: "681b",
+        226: "682", 227: "682b", 228: "682c-683", 229: "683b-684",
+        230: "684b", 231: "685", 232: "685b-686", 233: "686b",
+        234: "687", 235: "688", 236: "689", 237: "689b-690",
+        238: "691", 239: "692-695", 240: "696-700", 241: "701-703",
+        242: "704-707", 243: "708-709",
+    },
+    "tlg003": {173: "1116-1120", 174: "1121-1123"},
+    "tlg006": {153: "957-986"},
+    "tlg008": {
+        104: "598-606", 105: "598-606", 106: "598-606", 107: "598-606",
+        108: "598-606", 109: "608-617", 110: "608-617", 111: "608-617",
+        112: "608-617", 113: "618-625", 114: "618-625", 115: "618-625",
+        116: "618-625", 117: "626-633", 118: "626-633", 119: "626-633",
+        120: "626-633", 121: "634-640", 122: "641-643", 123: "644-646",
+        124: "647-649", 125: "650-730", 126: "731-733", 127: "734-751",
+        128: "752-753", 129: "754", 130: "755", 131: "756", 132: "757",
+        133: "758", 134: "759", 135: "760", 136: "761", 137: "762",
+        138: "763-763a", 139: "764", 140: "765", 141: "766", 142: "767",
+        143: "768", 144: "769", 145: "770",
+        225: "1146-1147", 226: "1146-1149", 227: "1147b-1149",
+        228: "1150-1153", 229: "1154", 230: "1155-1156",
+    },
+    "tlg009": {
+        0: "1-59", 93: "735-748", 94: "735-748", 95: "735-748",
+        96: "735-748", 97: "750", 98: "751-753a", 99: "754",
+        100: "755-762", 101: "755-762", 102: "763-821",
+    },
+    "tlg010": {
+        9: "205-218", 10: "205-218", 11: "205-218", 12: "205-218",
+        13: "219-221", 532: "1617", 533: "1617b", 534: "1618",
+    },
+    "tlg011": {0: "1-47"},
+    "tlg012": {
+        228: "771-773", 229: "771-773", 244: "959-961", 245: "962",
+        246: "963", 247: "964", 248: "965-966", 249: "965-966",
+    },
+    "tlg014": {
+        82: "330-334", 83: "335-337", 84: "338-339", 85: "340-345",
+        86: "346-347", 87: "348-359a", 88: "348-361", 89: "348-385",
+        187: "646-647",
+    },
+    "tlg016": {
+        350: "1235b", 351: "1236", 352: "1237", 353: "1237b",
+        354: "1238", 355: "1239", 431: "1525-1525b", 432: "1525c",
+        433: "1526", 434: "1526b", 435: "1527-1536",
+        436: "1537-1548", 437: "1537-1548", 438: "1537-1548",
+        439: "1537-1548", 440: "1549-1553",
+    },
+    "tlg018": {
+        267: "1015-1023", 268: "1024-1027", 269: "1028-1032",
+        270: "1033-1035", 388: "1466b-1473",
+    },
+    "tlg019": {
+        108: "527-545", 109: "527-545", 110: "527-545", 111: "527-545",
+        112: "527-545", 113: "527-545", 114: "547-564", 115: "547-564",
+        116: "547-564", 117: "547-564", 118: "547-564", 119: "547-564",
+        153: "675-682", 154: "683", 155: "684-685", 156: "685b",
+        157: "685b", 158: "686", 166: "692-709", 167: "692-709",
+        168: "692-709", 169: "692-709", 170: "692-709", 171: "692-709",
+        172: "692-709", 173: "692-709", 174: "692-709", 175: "710-727",
+        176: "710-727", 177: "710-727", 178: "710-727", 179: "710-727",
+        180: "710-727", 181: "710-727", 182: "710-727", 183: "710-727",
+        184: "728", 185: "729-730", 186: "731-732", 187: "732b",
+        188: "733-735", 189: "736-737", 190: "738-744", 191: "745-746",
+        192: "747-753", 193: "754-755", 194: "756-803", 195: "804-807",
+    },
+}
+
+# Canonical card openings that fall inside long Węclewski speeches.  These
+# indices were reviewed against the Greek wording, not calculated from either
+# edition's printed line numbers.
+BACCHAE_CARD_LINE_OVERRIDES = {
+    "43": 48, "73": 12, "88": 26, "105": 40, "120": 52, "135": 64,
+    "298": 33, "386": 16, "402": 32, "417": 50, "537": 16, "556": 32,
+    "728": 51, "882": 22, "902": 45, "997": 24, "1017": 48,
+    "1084": 46, "1114": 76,
+}
+
+EURIPIDES_CARD_LINE_OVERRIDES = {
+    # IA's canonical XML preserves the displaced opening sequence 0, 80, 1.
+    # All three windows begin at Węclewski's opening Agamemnon turn.
+    "tlg018": {"0": 0, "80": 0, "1": 0},
+}
 
 GLOBAL_SPEAKERS = {
     "Chór": "Chór",
@@ -73,6 +201,7 @@ def args() -> argparse.Namespace:
     p.add_argument("grcnewxml", type=Path)
     p.add_argument("viewer", type=Path)
     p.add_argument("alcestis_importer", type=Path)
+    p.add_argument("--work", choices=[work for work, *_ in PLAYS])
     return p.parse_args()
 
 
@@ -240,6 +369,9 @@ def revise_header(base, doc: etree._ElementTree, title: str, year: int, work: st
     )
     div = doc.xpath("//t:body/t:div[@type='translation']", namespaces=ns)[0]
     div.set("n", base.URN)
+    body = doc.xpath("//t:text/t:body", namespaces=ns)[0]
+    body.set("n", base.URN)
+    body.set("{http://www.w3.org/XML/1998/namespace}lang", "pol")
 
 
 def add_cts_metadata(path: Path, work: str, title: str, year: int) -> None:
@@ -259,6 +391,11 @@ def add_cts_metadata(path: Path, work: str, title: str, year: int) -> None:
 
 def register(registry: dict, work: str, year: int, output: Path) -> None:
     version = f"weclewski{year}-pol1"
+    source_note = (
+        "Aligned directly to perseus-grc2 dramatic turns with exact @corresp passages; "
+        "combined odes, divided half-choruses, and differently attributed exchanges are "
+        "represented explicitly. Edition-local verse numbers are not used as shared anchors."
+    )
     registry[f"tlg0006.{work}"]["translations"][version] = {
         "path": str(output),
         "label": f"Polish (Zygmunt Węclewski, {year}) (OCR draft)",
@@ -267,7 +404,7 @@ def register(registry: dict, work: str, year: int, output: Path) -> None:
         "card_anchor": "milestones",
         "source_version": "perseus-grc2",
         "source_certainty": "editorial",
-        "source_note": "Murray card alignment transferred conservatively from the reviewed Donner alignment (Potter for Rhesus); source line numbers are not treated as Murray line numbers.",
+        "source_note": source_note,
         "require_full_card_coverage": True,
     }
 
@@ -279,6 +416,8 @@ def main() -> None:
     registry_path = opts.viewer / "work_registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     for work, title, marker, year in PLAYS:
+        if opts.work and work != opts.work:
+            continue
         version = f"weclewski{year}-pol1"
         base.URN = f"urn:cts:greekLit:tlg0006.{work}.{version}"
         base.REF_URN = f"urn:cts:greekLit:tlg0006.{work}.perseus-grc2"
@@ -290,6 +429,23 @@ def main() -> None:
         cards = cards_for(base, alignment, greek)
         doc = base.make_document(body, notes, cards)
         repair_structure(base, doc)
+        overrides = (
+            BACCHAE_CORRESP_OVERRIDES
+            if work == "tlg017"
+            else EURIPIDES_CORRESP_OVERRIDES.get(work, {})
+        )
+        corresp_audit = align_corresp_to_greek(doc, greek, overrides=overrides)
+        if corresp_audit["unresolved"]:
+            raise ValueError(f"Unresolved {work} speeches: {corresp_audit['unresolved']}")
+        relocate_cards_from_corresp(
+            doc,
+            greek,
+            line_overrides=(
+                BACCHAE_CARD_LINE_OVERRIDES
+                if work == "tlg017"
+                else EURIPIDES_CARD_LINE_OVERRIDES.get(work)
+            ),
+        )
         revise_header(base, doc, title, year, work)
         directory = opts.grcnewxml / "data" / "tlg0006" / work
         output = directory / f"tlg0006.{work}.{version}.xml"
