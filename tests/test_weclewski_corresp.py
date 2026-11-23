@@ -2,6 +2,7 @@ from lxml import etree
 
 from tools.weclewski1881.realign_cards import (
     align_corresp_to_greek,
+    normalize_speaker,
     relocate_cards_from_corresp,
     set_corresp_sequence,
 )
@@ -9,6 +10,13 @@ from tools.weclewski1881.realign_cards import (
 
 TEI = "http://www.tei-c.org/ns/1.0"
 NS = {"t": TEI}
+
+
+def test_polish_tragedian_roles_match_canonical_greek_roles():
+    assert normalize_speaker("Stróż") == normalize_speaker("Φύλαξ")
+    assert normalize_speaker("Kapłan") == normalize_speaker("Ἱερεύς")
+    assert normalize_speaker("Pan Okrętu") == normalize_speaker("Ἔμπορος")
+    assert normalize_speaker("Dziewica 8") == normalize_speaker("Χορός")
 
 
 def test_bacchae_stichomythia_uses_exact_speech_corresp(tmp_path):

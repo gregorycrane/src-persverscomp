@@ -30,8 +30,8 @@ ROLE_ALIASES = {
     "der chor": "chorus",
     "caly chor": "chorus",
     "spiew choru": "chorus",
-    "przodownik choru": "chorus-leader",
-    "przodownica choru": "chorus-leader",
+    "przodownik choru": "chorus",
+    "przodownica choru": "chorus",
     "der chorfuhrer": "chorus-leader",
     "chorfuhrer": "chorus-leader",
     "chorfuhrer des": "chorus-leader",
@@ -63,6 +63,17 @@ ROLE_ALIASES = {
     "wachter": "guard",
     "der wachter": "guard",
     "stroz": "guard",
+    "pelasgos": "king",
+    "kaplan": "priest",
+    "pan okretu": "merchant",
+    "kolonejczyk": "stranger",
+    "poslaniec": "messenger",
+    "wieszczka pytyjska": "pythia",
+    "kilisa": "nurse",
+    "darej os": "darius",
+    "darejos": "darius",
+    "kaplanki": "chorus",
+    "chor sluzebnic": "chorus",
     "amme": "nurse",
     "die amme": "nurse",
     "mamka": "nurse",
@@ -101,7 +112,7 @@ ROLE_ALIASES = {
     "paedagog": "tutor",
     "pedagog": "tutor",
     "kopreus": "herald",
-    "wozny": "herald",
+    "wozny": "messenger",
     "pasterz": "herdsman",
     "wiesniak": "farmer",
     "staruszka": "old-woman",
@@ -137,6 +148,21 @@ GREEK_ROLE_ALIASES = {
     "Ἄγγελος": "messenger",
     "Ἄγγελος Β": "messenger",
     "Ἀγαύη": "agave",
+    "Φύλαξ": "guard",
+    "Βασιλεύς": "king",
+    "Πελασγός": "king",
+    "Ἱερεύς": "priest",
+    "Ἔμπορος": "merchant",
+    "Ξένος": "stranger",
+    "Κῆρυξ": "messenger",
+    "Τροφός": "nurse",
+    "Πρέσβυς": "old-man",
+    "Πυθιάς": "pythia",
+    "Ἐξάγγελος": "servant",
+    "Θεράπαινα": "chorus",
+    "Δαναΐς": "chorus",
+    "Χορὸς Θεραπαινῶν": "chorus",
+    "Προπομποί": "chorus",
 }
 
 
@@ -154,7 +180,9 @@ def normalize_speaker(value: str) -> str:
     value = re.sub(r"^(?:der|die|das)\s+", "", value)
     maiden = re.fullmatch(r"dziewica\s+([0-9 ]+)", value)
     if maiden:
-        return "maiden-" + maiden.group(1).replace(" ", "")
+        return "chorus"
+    if value.startswith("choru dzial"):
+        return "chorus"
     if value in ROLE_ALIASES:
         return ROLE_ALIASES[value]
     if value.startswith(("khoros", "khoros ", "emikhor", "hemikhor")):

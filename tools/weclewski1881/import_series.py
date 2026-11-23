@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 from lxml import etree
+from unidecode import unidecode
 from realign_cards import (
     align_corresp_to_greek,
     relocate_cards_from_corresp,
@@ -174,6 +175,11 @@ GLOBAL_SPEAKERS = {
     "Przodownik chór u": "Przodownik chóru",
     "Przodownica chóru": "Przodownica chóru",
     "Przodownica chór u": "Przodownica chóru",
+    "Chóru dział I": "Chór",
+    "Chóru dział II": "Chór",
+    "Chóru dział III": "Chór",
+    "Chóru dział IV": "Chór",
+    "Chór służebnic": "Chór",
     "Półchóru I": "Półchóru I",
     "Półchóru II": "Półchóru II",
     "Goniec": "Goniec",
@@ -214,7 +220,7 @@ def load_base(path: Path):
 
 
 def norm(text: str) -> str:
-    return "".join(ch.lower() for ch in text if ch.isalpha())
+    return "".join(ch.lower() for ch in unidecode(text) if ch.isalpha())
 
 
 def base_label(text: str) -> str:
@@ -267,7 +273,12 @@ def speaker_aliases(body: list[str], cast: str) -> dict[str, str]:
         label = base_label(text)
         if not label or not label[0].isupper() or not text.endswith((".", ",", ")")):
             continue
-        if label.split()[0].lower().rstrip(".") in SKIP_HEADINGS:
+        label_key = norm(label)
+        if (
+            label.split()[0].lower().rstrip(".") in SKIP_HEADINGS
+            or re.match(r"^(?:s[tl]ro(?:fa|ia|la|ta)|antis[tl]ro(?:fa|ia|la|ta))", label_key)
+            or re.match(r"^(?:epodos|system|prolog|parodos|epejsodion|stasimon|exodos|kommos)", label_key)
+        ):
             continue
         candidates.append(label)
     counts = Counter(norm(x) for x in candidates)
@@ -275,7 +286,9 @@ def speaker_aliases(body: list[str], cast: str) -> dict[str, str]:
     global_norm = {norm(k): v for k, v in GLOBAL_SPEAKERS.items()}
     for label in candidates:
         key = norm(label)
-        if key in global_norm:
+        if key.startswith("chorudzial"):
+            aliases[label] = "Chór"
+        elif key in global_norm:
             aliases[label] = global_norm[key]
         elif key in cast_names:
             aliases[label] = cast_names[key]
