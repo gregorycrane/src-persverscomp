@@ -29,3 +29,11 @@ def test_toggle_stays_outside_the_collapsible_navigation_rows():
     browse = shell.index('<div id="browse-bar">')
 
     assert toggle < banner_end < nav < browse
+
+
+def test_text_reuse_link_uses_the_published_idi_greek_site():
+    shell = (ROOT / "web" / "index_shell.html").read_text(encoding="utf-8")
+
+    assert 'href="https://gregorycrane.github.io/idi-greek/"' in shell
+    assert ">Who quotes this work?</a>" in shell
+    assert "github.com/gregorycrane/idi-greek" not in shell
