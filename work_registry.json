@@ -3942,6 +3942,15 @@
         "label": "English Bridge (Amelia Parrish and Gregory Crane, 2023) (OCR draft)",
         "class": "bridge-translation-text",
         "parse_mode": "poetry_cards"
+      },
+      "pindemonte1823-ita1": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0012/tlg002/tlg0012.tlg002.pindemonte1823-ita1.xml",
+        "label": "Italian (Ippolito Pindemonte, 1823) (OCR draft)",
+        "class": "italian-text",
+        "parse_mode": "poetry_cards",
+        "source_version": "perseus-grc2",
+        "source_certainty": "aligned_by_citation",
+        "source_note": "The Italian verse lines are aligned to the canonical Perseus Odyssey card boundaries for navigation; Monro 1908 is the viewer's Greek reference axis, not Pindemonte's historical source edition."
       }
     },
     "commentaries": {},
