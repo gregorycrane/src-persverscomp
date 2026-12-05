@@ -3943,14 +3943,14 @@
         "class": "bridge-translation-text",
         "parse_mode": "poetry_cards"
       },
-      "pindemonte1823-ita1": {
-        "path": "/Users/gcrane/github/grcnewxml/data/tlg0012/tlg002/tlg0012.tlg002.pindemonte1823-ita1.xml",
-        "label": "Italian (Ippolito Pindemonte, 1823) (OCR draft)",
+      "pindemonte1822-ita1": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0012/tlg002/tlg0012.tlg002.pindemonte1822-ita1.xml",
+        "label": "Italian (Ippolito Pindemonte, 1822) (OCR draft)",
         "class": "italian-text",
         "parse_mode": "poetry_cards",
         "source_version": "perseus-grc2",
         "source_certainty": "aligned_by_citation",
-        "source_note": "The Italian verse lines are aligned to the canonical Perseus Odyssey card boundaries for navigation; Monro 1908 is the viewer's Greek reference axis, not Pindemonte's historical source edition."
+        "source_note": "Pindemonte's translation was first published at Verona in 1822. This transcription derives from the Firenze 1823 reprint. The Italian verse lines are aligned to the canonical Perseus Odyssey card boundaries for navigation; Monro 1908 is the viewer's Greek reference axis, not Pindemonte's historical source edition."
       }
     },
     "commentaries": {},
