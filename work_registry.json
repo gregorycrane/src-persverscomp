@@ -3835,6 +3835,15 @@
         "label": "English Bridge (Amelia Parrish and Gregory Crane, 2021) (OCR draft)",
         "class": "bridge-translation-text",
         "parse_mode": "poetry_cards"
+      },
+      "monti1880-ita1": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0012/tlg001/tlg0012.tlg001.monti1880-ita1.xml",
+        "label": "Italian (Vincenzo Monti, 1810; Firenze ed. 1880) (human-reviewed OCR transcription)",
+        "class": "italian-text",
+        "parse_mode": "poetry_cards",
+        "source_version": "perseus-grc2",
+        "source_certainty": "aligned_by_citation",
+        "source_note": "Monti's translation was first published at Brescia in 1810. This transcription derives from the Firenze 1880 edition. The Italian verse lines are aligned to the canonical Perseus Iliad card boundaries for navigation; Monro 1908 is the viewer's Greek reference axis, not Monti's historical source edition."
       }
     },
     "commentaries": {
