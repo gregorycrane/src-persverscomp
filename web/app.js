@@ -1602,7 +1602,9 @@ let activeWorkKey = "tlg0003.tlg001";
         });
     }
 
-    const LARGE_CHAPTER_NAV_THRESHOLD = 80;
+    // Keep the complete chunk/card navigation visible for ordinary works.
+    // Only very large works need the compact jump-and-window treatment.
+    const LARGE_CHAPTER_NAV_THRESHOLD = 200;
     const LARGE_CHAPTER_NAV_RADIUS = 6;
 
     function isArnimFragmentWork(workKey) {

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_large_fragment_navigation_is_bounded_and_searchable():
     app = (ROOT / "web/app.js").read_text(encoding="utf-8")
-    assert "LARGE_CHAPTER_NAV_THRESHOLD = 80" in app
+    assert "LARGE_CHAPTER_NAV_THRESHOLD = 200" in app
     assert "renderLargeChapterNavigation" in app
     assert 'input.placeholder = isArnimFragmentWork(workKey) ? "SVF II 456"' in app
     assert "chapters.includes(target)" in app
