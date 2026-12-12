@@ -4369,7 +4369,7 @@
       },
       "dindorf1882-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.dindorf1882-grc2.xml",
-        "label": "Greek (W. Dindorf, 1882) (OCR draft)",
+        "label": "Greek (W. Dindorf, 1882; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "D."
@@ -4542,10 +4542,10 @@
       },
       "dindorf1882-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg002/tlg0085.tlg002.dindorf1882-grc2.xml",
-        "label": "Greek (W. Dindorf, 1882) (OCR draft)",
+        "label": "Greek (W. Dindorf, 1882; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
-        "lineno_sigil": "H."
+        "lineno_sigil": "D."
       },
       "mazon1920-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg002/tlg0085.tlg002.mazon1920-grc2.xml",
@@ -4699,10 +4699,10 @@
       },
       "dindorf1882-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg003/tlg0085.tlg003.dindorf1882-grc2.xml",
-        "label": "Greek (W. Dindorf, 1882) (OCR draft)",
+        "label": "Greek (W. Dindorf, 1882; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
-        "lineno_sigil": "H."
+        "lineno_sigil": "D."
       },
       "mazon1920-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg003/tlg0085.tlg003.mazon1920-grc2.xml",
