@@ -4362,7 +4362,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -4535,7 +4535,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg002/tlg0085.tlg002.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -4692,7 +4692,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg003/tlg0085.tlg003.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -4858,7 +4858,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -5024,7 +5024,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg005/tlg0085.tlg005.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -5209,7 +5209,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg006/tlg0085.tlg006.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -5372,6 +5372,9 @@
   "tlg0085.tlg007": {
     "textgroup": "tlg0085",
     "work": "tlg007",
+    "edition_alignments": [
+      "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg007/tlg0085.tlg007.dindorf1882-grc2--perseus-grc2.align.tsv"
+    ],
     "editions": {
       "perseus-grc2": {
         "path": "/Users/gcrane/github/canonical-greekLit/data/tlg0085/tlg007/tlg0085.tlg007.perseus-grc2.xml",
@@ -5381,7 +5384,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg007/tlg0085.tlg007.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+        "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
@@ -5395,7 +5398,7 @@
       },
       "hermann1852-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg007/tlg0085.tlg007.hermann1852-grc2.xml",
-        "label": "Greek (Gottfried Hermann, 1852) (OCR draft)",
+        "label": "Greek (Gottfried Hermann, 1852; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "H."
@@ -5405,6 +5408,7 @@
         "label": "Greek (W. Dindorf, 1882; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "D."
       },
       "mazon1920-grc2": {

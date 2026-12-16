@@ -279,17 +279,20 @@ def extract_text_recursive(elem, strip_paragraphs=False, lineno_sigil=None,
         # the matching close below), not a grid cell.
         if not _nested:
             line_num = (elem.get('n') or '').strip()
+            line_corresp = (elem.get('corresp') or '').strip()
+            corresp_attr = (f' data-corresp="{_attr(line_corresp)}"'
+                            if line_corresp else '')
             if line_num:
                 cite_attr = (f' data-cite="{_attr(f"{citation_prefix}.{line_num}")}"'
                              if citation_prefix else '')
                 if lineno_sigil:
-                    parts.append(f'<div class="line-num-cell" data-n="{line_num}"{cite_attr}>'
+                    parts.append(f'<div class="line-num-cell" data-n="{line_num}"{cite_attr}{corresp_attr}>'
                                  f'<span class="src-lineno">[{line_num} {lineno_sigil}]</span></div>')
                 else:
                     # data-n is the stable hook used by range navigation and
                     # poetry token alignment.  It belongs on every numbered
                     # line, not only editions with an alternate line sigil.
-                    parts.append(f'<div class="line-num-cell" data-n="{_attr(line_num)}"{cite_attr}>{line_num}</div>')
+                    parts.append(f'<div class="line-num-cell" data-n="{_attr(line_num)}"{cite_attr}{corresp_attr}>{line_num}</div>')
             else:
                 parts.append('<div class="line-num-cell\">&nbsp;</div>')
             parts.append('<div class="line-text-cell">')

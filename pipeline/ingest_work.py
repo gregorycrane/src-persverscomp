@@ -275,7 +275,8 @@ def ingest_editions_and_structure(conn, target_keys):
                     _intervals_for_this_edition = master_intervals
                 parsed = parse_poetry_cards_tei(cfg["path"], _intervals_for_this_edition,
                                                 lineno_sigil=cfg.get("lineno_sigil"),
-                                                line_remap=_rm)
+                                                line_remap=_rm,
+                                                line_corresp_anchor=(cfg.get("card_anchor") == "corresp"))
             elif p_mode == "card_prose":
                 # Prose (no <l>) segmented only by embedded Storr card milestones.
                 parsed = parse_card_prose_tei(cfg["path"], master_intervals,

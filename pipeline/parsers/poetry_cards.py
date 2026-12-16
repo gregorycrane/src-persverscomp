@@ -9,7 +9,8 @@ from pipeline.core.xml_utils import (
     leading_card_milestone_after_speaker, render_app_crit, render_page_break,
 )
 
-def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap=None):
+def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap=None,
+                           line_corresp_anchor=False):
     if not os.path.exists(path): return None
     tree = safe_parse(path)
     root = tree.getroot()
@@ -223,7 +224,7 @@ def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap
 
     # If this edition carries Storr card milestones, anchor on them and ignore
     # its own <l n> entirely (same treatment the Greek baseline gets).
-    has_card_milestones = any(
+    has_card_milestones = not line_corresp_anchor and any(
         e.tag.split("}")[-1] == "milestone" and e.get("unit") == "card"
         for e in text_entry.iter())
 
@@ -312,6 +313,38 @@ def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap
             if iv["book"] == bk: return iv
         return flat_intervals[0] if flat_intervals else None
 
+    def _corresp_line_ref(elem):
+        """Return the first canonical line label from a TEI @corresp list."""
+        for pointer in (elem.get("corresp") or "").split():
+            tail = pointer.rsplit(":", 1)[-1].split("-", 1)[0].strip()
+            # A multi-book CTS passage may end BOOK.LINE; card intervals are
+            # already scoped by current_book, so use its final component.
+            if re.fullmatch(r"\d+\.\d+[a-z]?", tail, re.I):
+                tail = tail.rsplit(".", 1)[-1]
+            if re.fullmatch(r"\d+[a-z]?", tail, re.I):
+                return tail
+        return None
+
+    def _find_interval_for_reference(bk, reference):
+        """Resolve numeric and lettered canonical lines to their exact card."""
+        match = re.fullmatch(r"(\d+)([a-z]?)", str(reference or ""), re.I)
+        if not match:
+            return None
+        number, suffix = int(match.group(1)), match.group(2).lower()
+        for iv in flat_intervals:
+            if iv["book"] != bk:
+                continue
+            bounds = re.fullmatch(
+                r"(\d+)([a-z]?)(?:-(\d+)([a-z]?))?", iv["label"], re.I)
+            if not bounds:
+                continue
+            start = int(bounds.group(1))
+            end = int(bounds.group(3) or bounds.group(1))
+            interval_suffix = (bounds.group(2) or bounds.group(4) or "").lower()
+            if interval_suffix == suffix and start <= number <= end:
+                return iv
+        return _find_interval_for_line(bk, number) if not suffix else None
+
     def _get_first_line_num(node):
         if node.tag.split("}")[-1] == "l": return node.get("n")
         for ch in node.iter():
@@ -337,11 +370,23 @@ def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap
         # so the speaker label joins the speech on the new card instead of
         # being emitted at the end of the preceding one.
         if tag == "sp":
-            opening_milestone = leading_card_milestone_after_speaker(elem)
-            if opening_milestone is not None:
-                n_val = (opening_milestone.get("n") or "").strip()
-                if n_val and (current_book, n_val) in card_n_to_label:
-                    cur_label = card_n_to_label[(current_book, n_val)]
+            if line_corresp_anchor:
+                first_aligned_line = next(
+                    (node for node in elem.iter()
+                     if _tag(node) == "l" and _corresp_line_ref(node)),
+                    None,
+                )
+                if first_aligned_line is not None:
+                    iv = _find_interval_for_reference(
+                        current_book, _corresp_line_ref(first_aligned_line))
+                    if iv:
+                        cur_label = iv["label"]
+            else:
+                opening_milestone = leading_card_milestone_after_speaker(elem)
+                if opening_milestone is not None:
+                    n_val = (opening_milestone.get("n") or "").strip()
+                    if n_val and (current_book, n_val) in card_n_to_label:
+                        cur_label = card_n_to_label[(current_book, n_val)]
 
             # Prose translations of drama (Buckley 1849, for example) use
             # TEI <sp> turns but no <l> elements.  Treating <sp>/<speaker> as
@@ -407,7 +452,8 @@ def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap
             n_val = (elem.get("n") or "").strip()
             if n_val and (current_book, n_val) in card_n_to_label:
                 cur_label = card_n_to_label[(current_book, n_val)]
-        elif tag == "milestone" and elem.get("unit") == "card":
+        elif (tag == "milestone" and elem.get("unit") == "card"
+              and not line_corresp_anchor):
             n_val = (elem.get("n") or "").strip()
             if n_val and (current_book, n_val) in card_n_to_label:
                 cur_label = card_n_to_label[(current_book, n_val)]
@@ -432,7 +478,13 @@ def parse_poetry_cards_tei(path, master_intervals, lineno_sigil=None, line_remap
         # carded work sets has_card_milestones=True and skips this whole
         # block, so a bookless-argument-line edition (Nonnus) is the first
         # to hit it.
-        if not has_card_milestones and not is_poem_carded and tag != "div":
+        if line_corresp_anchor and tag == "l":
+            reference = _corresp_line_ref(elem)
+            iv = _find_interval_for_reference(current_book, reference)
+            if iv:
+                cur_label = iv["label"]
+                current_book = iv["book"]
+        elif not has_card_milestones and not is_poem_carded and tag != "div":
             lh = _get_first_line_num(elem)
             if lh:
                 lookup = line_remap.get(str(lh), lh) if line_remap else lh

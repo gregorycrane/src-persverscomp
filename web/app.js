@@ -3715,6 +3715,39 @@ function initializeRoutingFromURL() {
                localValue === String(activeSectionRange.end);
     }
 
+    // A non-canonical edition can retain its own printed line number in
+    // data-n while l/@corresp identifies the Smyth line(s) represented by
+    // that line. Prefer the canonical correspondence when highlighting a
+    // citation; fall back to the edition-local number for legacy texts.
+    function poetryLineCellInRange(numCell) {
+        if (!activeSectionRange || !numCell) return false;
+        const pointers = (numCell.getAttribute('data-corresp') || '')
+            .trim().split(/\s+/).filter(Boolean);
+        if (pointers.length) {
+            const requestedStart = parseInt(activeSectionRange.start, 10);
+            const requestedEnd = parseInt(activeSectionRange.end, 10);
+            for (const pointer of pointers) {
+                const passage = pointer.includes(':')
+                    ? pointer.slice(pointer.lastIndexOf(':') + 1)
+                    : pointer;
+                const match = passage.match(/^(?:\d+\.)?(\d+[a-z]?)(?:-(?:\d+\.)?(\d+[a-z]?))?$/i);
+                if (!match) continue;
+                const start = parseInt(match[1], 10);
+                const end = parseInt(match[2] || match[1], 10);
+                if (!Number.isNaN(start) && !Number.isNaN(end) &&
+                    !Number.isNaN(requestedStart) && !Number.isNaN(requestedEnd) &&
+                    start <= requestedEnd && end >= requestedStart) return true;
+                if (sectionValueInRange(match[1]) ||
+                    (match[2] && sectionValueInRange(match[2]))) return true;
+            }
+            return false;
+        }
+        const nativeNumber = numCell.hasAttribute('data-n')
+            ? numCell.getAttribute('data-n')
+            : numCell.textContent.trim();
+        return sectionValueInRange(nativeNumber);
+    }
+
     function tbSentMatchesSection(sent, filter, isPoetry) {
         if (activeSectionRange) {
             // sent.section is a synthetic "1" for card-based poetry works
@@ -5044,10 +5077,7 @@ function renderTreebankColumn(container, activeEditionMeta, payload) {
                     // nothing for such editions and no line is ever
                     // highlighted, even though the range resolved correctly.
                     wrapper.querySelectorAll('.line-num-cell').forEach(numCell => {
-                        const n = numCell.hasAttribute('data-n')
-                            ? numCell.getAttribute('data-n')
-                            : numCell.textContent.trim();
-                        if (!n || !sectionValueInRange(n)) return;
+                        if (!poetryLineCellInRange(numCell)) return;
                         numCell.classList.add('urn-range-highlight');
                         const textCell = numCell.nextElementSibling;
                         if (textCell && textCell.classList.contains('line-text-cell')) {
