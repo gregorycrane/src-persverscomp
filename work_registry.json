@@ -4685,7 +4685,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg003/tlg0085.tlg003.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+        "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
@@ -5017,7 +5017,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg005/tlg0085.tlg005.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+        "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
@@ -5202,7 +5202,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg006/tlg0085.tlg006.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+        "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
