@@ -4355,7 +4355,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+      "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
