@@ -202,12 +202,14 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("data_dir", type=Path)
     args = parser.parse_args()
-    destination = (args.data_dir / "tlg0085/fragments/source" /
-                   f"tlg0085.fragmenta.{VERSION}.xml")
+    repository_root = args.data_dir.parent
+    destination = (repository_root / "sources/volumes/dindorf" /
+                   "dindorf.poetarum-scenicorum-graecorum.aeschylus-fragments.xml")
     destination.parent.mkdir(parents=True, exist_ok=True)
     tree = normalize(args.source)
     tree.write(str(destination), encoding="UTF-8", xml_declaration=True, pretty_print=True)
-    nauck = destination.with_name("tlg0085.fragmenta.nauck1889grc1.xml")
+    nauck = (args.data_dir / "tlg0085/fragments/source" /
+             "tlg0085.fragmenta.nauck1889grc1.xml")
     if nauck.exists():
         print(f"alignments={add_nauck_alignments(destination, nauck)}")
     update_cts(args.data_dir / "tlg0085/fragments/__cts__.xml")
