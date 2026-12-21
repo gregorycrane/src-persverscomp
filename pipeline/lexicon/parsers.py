@@ -127,7 +127,7 @@ LEXICON_REGISTRY = {
         # translations applied (see Aeschylus_Lexicon_Translation.ipynb), not the
         # raw source. Filename convention from that notebook's own
         # _default_output_path: "<cleaned-file>.translated.xml".
-        "path": "/Users/gcrane/github/GRC_misc/aeschylus-gemini.dindorf.lexicon.cleaned2.translated.xml",
+        "path": "/Users/gcrane/github/GRC_misc/aeschylus-gemini.dindorf.lexicon.cleaned2.translated.legal.xml",
         "format": "tei_dict",
         "title": "Lexicon Aeschyleum",
         "author": "Wilhelm Dindorf",

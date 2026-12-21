@@ -23,8 +23,30 @@ DINDORF = "dindorf1893-grc1"
 NAUCK = "nauck1889-grc1"
 
 
+def _preferred_text(element):
+    """Flatten TEI while selecting corr/expan/reg from each choice.
+
+    The source XML retains both sic and corr for auditability.  Reading views
+    must not concatenate both alternatives into a duplicated string.
+    """
+    pieces = [element.text or ""]
+    for child in element:
+        if etree.QName(child).localname == "choice":
+            children = {etree.QName(node).localname: node for node in child}
+            selected = next(
+                (children[name] for name in ("corr", "expan", "reg") if name in children),
+                next(iter(child), None),
+            )
+            if selected is not None:
+                pieces.append(_preferred_text(selected))
+        else:
+            pieces.append(_preferred_text(child))
+        pieces.append(child.tail or "")
+    return "".join(pieces)
+
+
 def _text(element):
-    return " ".join("".join(element.itertext()).split())
+    return " ".join(_preferred_text(element).split())
 
 
 def build_play_level(data_root: Path, version: str) -> dict:
@@ -40,7 +62,7 @@ def build_play_level(data_root: Path, version: str) -> dict:
         raise FileNotFoundError(f"No tlg0085 play-level {version} files in {data_root}")
     fragments, works, attributions = [], {}, []
     editor = "Wilhelm Dindorf" if version == DINDORF else "Augustus Nauck"
-    label = ("Greek (Dindorf, 1893; OCR draft)" if version == DINDORF
+    label = ("Greek (Dindorf, 1893; page-image reviewed)" if version == DINDORF
              else "Greek (Nauck, 1889; OCR draft)")
 
     for source in paths:
@@ -169,7 +191,7 @@ def build_dindorf(source: Path) -> dict:
         "canonical_source": source.name, "source_format": "tei",
         "versions": [{
             "short_id": DINDORF, "edition_urn": edition_urn,
-            "label": "Greek (Dindorf, 1893; OCR draft)", "source": source.name,
+            "label": "Greek (Dindorf, 1893; page-image reviewed)", "source": source.name,
         }],
         "fragments": fragments, "works": works, "attributions": attributions,
     }

@@ -1,11 +1,21 @@
 from pathlib import Path
 
+from lxml import etree
+
 from pipeline.aeschylus_fragment_concordance import (
-    DINDORF, NAUCK, build_play_level, merge_work_views,
+    DINDORF, NAUCK, _text, build_play_level, merge_work_views,
 )
 
 
 SOURCE_DIR = Path("/Users/gcrane/github/grcnewfragments/data/tlg0085")
+
+
+def test_dindorf_reading_view_prefers_corr_without_losing_surrounding_text():
+    line = etree.fromstring(
+        '<l xmlns="http://www.tei-c.org/ns/1.0">ἦν '
+        '<choice><sic>ποὺς</sic><corr>πούς</corr></choice> τις</l>'
+    )
+    assert _text(line) == "ἦν πούς τις"
 
 
 def test_dindorf_tei_has_stable_work_scoped_fragment_citations():
