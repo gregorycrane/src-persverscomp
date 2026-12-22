@@ -4508,7 +4508,7 @@
     },
     "treebanks": {
       "perseus-tb-grc1": {
-        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.tbanktrans2.xml.treebank",
+        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg001.perseus-grc2.tb.xml",
         "label": "Treebank (Perseus AGDT) (OCR draft)",
         "class": "treebank-text",
         "parse_mode": "agdt_xml",
@@ -4665,7 +4665,7 @@
     },
     "treebanks": {
       "perseus-tb-grc1": {
-        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg002/tlg0085.tlg002.tbanktrans2.xml.treebank",
+        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg002.perseus-grc2.tb.xml",
         "label": "Treebank (Perseus AGDT) (OCR draft)",
         "class": "treebank-text",
         "parse_mode": "agdt_xml",
@@ -4997,7 +4997,7 @@
     },
     "treebanks": {
       "perseus-tb-grc1": {
-        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.tbanktrans2.xml.treebank",
+        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg004.perseus-grc2.tb.xml",
         "label": "Treebank (Perseus AGDT) (OCR draft)",
         "class": "treebank-text",
         "parse_mode": "agdt_xml",
