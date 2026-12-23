@@ -4395,6 +4395,13 @@
         "parse_mode": "poetry_cards",
         "lineno_sigil": "Weck."
       },
+      "west1990-grc2": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.west1990-grc2.xml",
+        "label": "Greek (M. West, 1990; page-image reviewed)",
+        "class": "greek-text",
+        "parse_mode": "poetry_cards",
+        "lineno_sigil": "West"
+      },
       "depauw1745-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.depauw1745-grc2.xml",
         "label": "Greek (J. Depauw, 1745) (OCR draft)",
@@ -4567,6 +4574,13 @@
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "Weck."
+      },
+      "west1990-grc2": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg002/tlg0085.tlg002.west1990-grc2.xml",
+        "label": "Greek (M. West, 1990; page-image reviewed)",
+        "class": "greek-text",
+        "parse_mode": "poetry_cards",
+        "lineno_sigil": "West"
       }
     },
     "appcrits": {
@@ -4724,6 +4738,13 @@
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "Weck."
+      },
+      "west1990-grc2": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg003/tlg0085.tlg003.west1990-grc2.xml",
+        "label": "Greek (M. West, 1990; page-image reviewed)",
+        "class": "greek-text",
+        "parse_mode": "poetry_cards",
+        "lineno_sigil": "West"
       }
     },
     "appcrits": {
@@ -4890,6 +4911,13 @@
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "Weck."
+      },
+      "west1990-grc2": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.west1990-grc2.xml",
+        "label": "Greek (M. West, 1990; page-image reviewed)",
+        "class": "greek-text",
+        "parse_mode": "poetry_cards",
+        "lineno_sigil": "West"
       }
     },
     "appcrits": {
