@@ -1776,16 +1776,21 @@ let activeWorkKey = "tlg0003.tlg001";
                 const source = meta.source_version && validEditions.find(
                     ([, candidate]) => candidate.short_id === meta.source_version
                 );
+                const alignmentReference = ["alignment_reference", "aligned_by_citation"]
+                    .includes(meta.source_certainty);
                 opt.textContent = source
-                    ? `${meta.label} — based on ${source[1].label}`
+                    ? alignmentReference
+                        ? `${meta.label} — aligned to ${source[1].label}`
+                        : `${meta.label} — based on ${source[1].label}`
                     : meta.label;
                 if (source) {
                     const certainty = meta.source_certainty
                         ? ` (${meta.source_certainty.replaceAll("_", " ")})`
                         : "";
+                    const relationship = alignmentReference ? "Alignment reference" : "Source edition";
                     opt.title = meta.source_note
-                        ? `Source edition: ${source[1].label}${certainty}. ${meta.source_note}`
-                        : `Source edition: ${source[1].label}${certainty}`;
+                        ? `${relationship}: ${source[1].label}${certainty}. ${meta.source_note}`
+                        : `${relationship}: ${source[1].label}${certainty}`;
                 } else if (["translation", "commentary", "appcrit"].includes(meta.doc_type)) {
                     opt.title = "Source edition not identified";
                 }

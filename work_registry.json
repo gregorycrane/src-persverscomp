@@ -3996,6 +3996,7 @@
   "tlg0086.tlg034": {
     "textgroup": "tlg0086",
     "work": "tlg034",
+    "strict_section_alignment": true,
     "editions": {
       "perseus-grc2": {
         "path": "/Users/gcrane/github/canonical-greekLit/data/tlg0086/tlg034/tlg0086.tlg034.perseus-grc2.xml",
@@ -4096,11 +4097,6 @@
       "tkatsch-ara1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0086/tlg034/tlg0086.tlg034.tkatsch-ara1.xml",
         "label": "Arabic (Abū Bishr Mattā, c. 900) (OCR draft)",
-        "class": "arabic-text"
-      },
-      "tkatsch-ara": {
-        "path": "/Users/gcrane/github/grcnewxml/data/tlg0086/tlg034/tlg0086.tlg034.tkatsch-ara.xml",
-        "label": "Arabic (Abū Bishr Mattā; Tkatsch edition, unaligned) (OCR draft)",
         "class": "arabic-text"
       }
     },
@@ -4535,7 +4531,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg002/tlg0085.tlg002.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+      "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
@@ -4872,7 +4868,7 @@
       },
       "edprinc1518-grc1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.edprinc1518-grc1.xml",
-        "label": "Greek (Editio princeps, 1518) (OCR draft)",
+      "label": "Greek (Editio princeps, 1518; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "1518"
@@ -5087,7 +5083,7 @@
       },
       "west1990-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg005/tlg0085.tlg005.west1990-grc2.xml",
-        "label": "Greek (M. West, 1990) (OCR draft)",
+      "label": "Greek (M. West, 1990; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "West"
@@ -5272,7 +5268,7 @@
       },
       "west1990-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg006/tlg0085.tlg006.west1990-grc2.xml",
-        "label": "Greek (M. West, 1990) (OCR draft)",
+      "label": "Greek (M. West, 1990; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "West"
@@ -5462,7 +5458,7 @@
       },
       "west1990-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg007/tlg0085.tlg007.west1990-grc2.xml",
-        "label": "Greek (M. West, 1990) (OCR draft)",
+      "label": "Greek (M. West, 1990; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "lineno_sigil": "West"
@@ -76621,5 +76617,82 @@
     },
     "source_title": "VALENTIS",
     "source_edition": "peter1906-grc1"
+  },
+  "stoa0255.stoa004": {
+    "textgroup": "stoa0255", "work": "stoa004", "title": "De Brevitate Vitae / Of the Shortness of Life",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa004/stoa0255.stoa004.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa004/stoa0255.stoa004.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa006": {
+    "textgroup": "stoa0255", "work": "stoa006", "title": "De consolatione ad Helviam / Of Consolation: To Helvia",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa006/stoa0255.stoa006.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa006/stoa0255.stoa006.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa007": {
+    "textgroup": "stoa0255", "work": "stoa007", "title": "De consolatione ad Marciam / Of Consolation: To Marcia",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa007/stoa0255.stoa007.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa007/stoa0255.stoa007.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa008": {
+    "textgroup": "stoa0255", "work": "stoa008", "title": "De consolatione ad Polybium / Of Consolation: To Polybius",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa008/stoa0255.stoa008.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa008/stoa0255.stoa008.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa009": {
+    "textgroup": "stoa0255", "work": "stoa009", "title": "De Constantia / On the Firmness of the Wise Man",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa009/stoa0255.stoa009.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1928)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa009/stoa0255.stoa009.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa010": {
+    "textgroup": "stoa0255", "work": "stoa010", "title": "De Ira / Of Anger",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa010/stoa0255.stoa010.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1928)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa010/stoa0255.stoa010.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa011": {
+    "textgroup": "stoa0255", "work": "stoa011", "title": "De Otio Sapientis / Of Leisure",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa011/stoa0255.stoa011.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa011/stoa0255.stoa011.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa012": {
+    "textgroup": "stoa0255", "work": "stoa012", "title": "De Providentia / Of Providence",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa012/stoa0255.stoa012.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1928)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa012/stoa0255.stoa012.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa013": {
+    "textgroup": "stoa0255", "work": "stoa013", "title": "De Tranquilitate Animi / Of Peace of Mind",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa013/stoa0255.stoa013.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa013/stoa0255.stoa013.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "stoa0255.stoa014": {
+    "textgroup": "stoa0255", "work": "stoa014", "title": "De Vita Beata / Of a Happy Life",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/stoa0255/stoa014/stoa0255.stoa014.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1932)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/stoa0255/stoa014/stoa0255.stoa014.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "phi1017.phi014": {
+    "textgroup": "phi1017", "work": "phi014", "title": "De Clementia / Of Clemency",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1928)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/phi1017/phi014/phi1017.phi014.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
   }
 }

@@ -17,7 +17,7 @@ import sqlite3
 from pathlib import Path
 
 TEXTGROUP_NAMESPACE = {
-    "tlg": "greekLit", "phi": "latinLit",
+    "tlg": "greekLit", "phi": "latinLit", "stoa": "latinLit",
     "anon": "angLit",
     "ferdowsi": "persLit", "boeckh": "latinLit",
     "heike": "japaneseLit", "ariosto": "itaLit", "dante": "itaLit",

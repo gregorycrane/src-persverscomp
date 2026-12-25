@@ -1,4 +1,7 @@
 """A missing parallel section must not display the first section's text."""
+import json
+from pathlib import Path
+
 import pytest
 
 @pytest.mark.parametrize('strict,expected_count', [(True, 1), (False, 2)])
@@ -28,3 +31,12 @@ def test_missing_section_does_not_copy_unrelated_text(tmp_path, monkeypatch, str
         assert conn.execute("SELECT count(*) FROM text_segments WHERE version_short_id='latin'").fetchone()[0] == 2
     finally:
         conn.close()
+
+
+def test_poetics_uses_only_canonically_aligned_arabic():
+    registry = json.loads((Path(__file__).parents[1] / 'work_registry.json').read_text())
+    poetics = registry['tlg0086.tlg034']
+
+    assert poetics['strict_section_alignment'] is True
+    assert 'tkatsch-ara1' in poetics['translations']
+    assert 'tkatsch-ara' not in poetics['translations']

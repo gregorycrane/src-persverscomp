@@ -37,6 +37,12 @@ def parse_book_chapter_section_tei(path):
         return None
 
     data = OrderedDict()
+    xml_id = '{http://www.w3.org/XML/1998/namespace}id'
+    footnote_lookup = {
+        note.get(xml_id): note
+        for note in text_entry.iter()
+        if note.tag.split('}')[-1] == 'note' and note.get(xml_id)
+    }
 
     def walk(node, book, chapter):
         tag = node.tag.split('}')[-1]
@@ -52,18 +58,30 @@ def parse_book_chapter_section_tei(path):
                               or node.findall('.//s'))
                 if s_elements:
                     sent_txt = ' '.join(
-                        extract_text_recursive(s_el, strip_paragraphs=False).strip()
+                        extract_text_recursive(
+                            s_el, strip_paragraphs=False,
+                            footnote_lookup=footnote_lookup,
+                        ).strip()
                         for s_el in s_elements
                     )
                 else:
-                    # No <s> children at all (stray prose) -- preserve every
-                    # direct paragraph.  This includes nested block citations
-                    # such as CHS Pausanias <cit><quote/><bibl/></cit> pairs.
-                    ps = (node.findall('{http://www.tei-c.org/ns/1.0}p')
-                              or node.findall('p'))
+                    # Preserve authored blocks in document order. Page breaks
+                    # remain visible and linked; standalone verse quotations
+                    # are not lost merely because they are siblings of <p>.
+                    # Bottom notes are rendered through their inline <ref>
+                    # targets, so do not duplicate them as standalone prose.
+                    blocks = [
+                        child for child in node
+                        if isinstance(child.tag, str)
+                        and child.tag.split('}')[-1]
+                        in ('p', 'quote', 'cit', 'l', 'lg', 'ab', 'pb')
+                    ]
                     sent_txt = ' '.join(
-                        extract_text_recursive(p_el, strip_paragraphs=False).strip()
-                        for p_el in ps
+                        extract_text_recursive(
+                            block, strip_paragraphs=False,
+                            footnote_lookup=footnote_lookup,
+                        ).strip()
+                        for block in blocks
                     )
                 sent_txt = re.sub(r'\s+', ' ', sent_txt).strip()
                 if sent_txt:
