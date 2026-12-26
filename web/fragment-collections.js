@@ -157,6 +157,16 @@ window.PMVFragmentCollections = (() => {
     String(shortId||'').split('-').forEach(part=>{const code=part.replace(/\d+$/,'').toLowerCase();if(/^[a-z]{2,4}$/.test(code)&&code!=='tb')found=code;});
     return found;
   }
+  function canonicalAuthorId(catalog,textgroup) {
+    return (catalog.author_aliases||{})[textgroup]||textgroup;
+  }
+  function authorName(catalog,textgroup) {
+    const canonical=canonicalAuthorId(catalog,textgroup);
+    return (catalog.authors||{})[canonical]||(catalog.authors||{})[textgroup]||canonical;
+  }
+  function workMatchesAuthor(catalog,work,author) {
+    return !author||canonicalAuthorId(catalog,work.textgroup)===canonicalAuthorId(catalog,author);
+  }
   function resourceMeta(w) {
     const counts={edition:0,translation:0,commentary:0,scholia:0}, treebanks={};
     const versions=w.versions||[];
@@ -201,8 +211,9 @@ window.PMVFragmentCollections = (() => {
     const p=new URLSearchParams(location.search), raw=p.get('w')||'';
     const globalLibrary=p.has('browse');
     const workTextgroup=raw ? (raw.startsWith('urn:cts:') ? raw.split(':')[3].split('.')[0] : raw.split('.')[0]) : null;
-    const tg=globalLibrary ? null : p.get('author') || workTextgroup || (p.has('collection')||p.has('fragment')||p.has('allworks')?'tlg0085':null);
-    const author=tg&&((catalog.authors||{})[tg]||tg);
+    const rawTg=globalLibrary ? null : p.get('author') || workTextgroup || (p.has('collection')||p.has('fragment')||p.has('allworks')?'tlg0085':null);
+    const tg=rawTg&&canonicalAuthorId(catalog,rawTg);
+    const author=tg&&authorName(catalog,tg);
     const nav=document.createElement('nav');nav.className='fc-browse-nav';nav.setAttribute('aria-label','Browse the library');
     const links=[['Languages',{home:'languages'}]];
     const greekContext=(tg&&tg.startsWith('tlg'))||p.get('language')==='greek'||p.has('genre');
@@ -227,10 +238,11 @@ window.PMVFragmentCollections = (() => {
   }
   function renderLibrary(root,catalog,params) {
     const author=params.get('author'), genre=params.get('genre'), language=params.get('language'), scope=params.get('scope');
-    const authorName=author&&((catalog.authors||{})[author]||author);
-    const title=genre ? genreNames[genre] : author ? (scope==='surviving'?'Surviving works of ':scope==='fragments'?'Fragments of ':'All works of ')+authorName : language ? languageNames[language] : 'All works';
-    const standard=Object.entries(catalog.works).filter(([id,w])=>scope!=='fragments'&&!w.experimental_fragment && (!author||w.textgroup===author) && (!language||workHasLanguage(w,language)) && (!genre||inGenre(id,w,genre))).map(([id,w])=>({...w,id,author:(catalog.authors||{})[w.textgroup]||w.textgroup}));
-    const catalogFragments=Object.entries(catalog.works).filter(([id,w])=>w.experimental_fragment && !w.fragment_corpus && w.textgroup!=='tlg0085' && w.textgroup!=='tlg0011' && w.textgroup!=='tlg0006' && w.textgroup!=='tlg0019' && (!author||w.textgroup===author) && (!language||language==='greek') && (!genre||genre==='greek-drama')).map(([id,w])=>({...w,id,author:(catalog.authors||{})[w.textgroup]||w.textgroup}));
+    const canonicalAuthor=author&&canonicalAuthorId(catalog,author);
+    const authorLabel=canonicalAuthor&&authorName(catalog,canonicalAuthor);
+    const title=genre ? genreNames[genre] : canonicalAuthor ? (scope==='surviving'?'Surviving works of ':scope==='fragments'?'Fragments of ':'All works of ')+authorLabel : language ? languageNames[language] : 'All works';
+    const standard=Object.entries(catalog.works).filter(([id,w])=>scope!=='fragments'&&!w.experimental_fragment && workMatchesAuthor(catalog,w,canonicalAuthor) && (!language||workHasLanguage(w,language)) && (!genre||inGenre(id,w,genre))).map(([id,w])=>({...w,id,author:authorName(catalog,w.textgroup)}));
+    const catalogFragments=Object.entries(catalog.works).filter(([id,w])=>w.experimental_fragment && !w.fragment_corpus && w.textgroup!=='tlg0085' && w.textgroup!=='tlg0011' && w.textgroup!=='tlg0006' && w.textgroup!=='tlg0019' && workMatchesAuthor(catalog,w,canonicalAuthor) && (!language||language==='greek') && (!genre||genre==='greek-drama')).map(([id,w])=>({...w,id,author:authorName(catalog,w.textgroup)}));
     const includeFragments=scope!=='surviving'&&(!author||author==='tlg0085')&&(!language||language==='greek')&&(!genre||genre==='greek-drama');
     const fragments=includeFragments ? Object.values(data.works).map(w=>{
       const versions=w.versions||[], first=versions[0];

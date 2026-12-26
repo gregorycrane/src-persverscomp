@@ -1237,13 +1237,15 @@ let activeWorkKey = "tlg0003.tlg001";
 
     function buildWorkPickerFromCatalog(catalog) {
         const works = catalog.works || {};
+        const authorAliases = catalog.author_aliases || {};
+        const canonicalAuthorId = tg => authorAliases[tg] || tg;
         const root = document.getElementById("splash-view-root");
         if (!root) return;
 
         // Group work keys by author (textgroup).
         const byAuthor = {};
         for (const wk of Object.keys(works)) {
-            const tg = works[wk].textgroup || wk.split(".")[0];
+            const tg = canonicalAuthorId(works[wk].textgroup || wk.split(".")[0]);
             (byAuthor[tg] = byAuthor[tg] || []).push(wk);
         }
 
@@ -2237,14 +2239,16 @@ function initializeRoutingFromURL() {
         // catalog doesn't have an entry (e.g. a work added without a title),
         // so this never regresses to blank on stale/incomplete catalog data.
         const _labelWorkKey = payload.textgroup + "." + payload.work;
-        const _authorName = (CATALOG && CATALOG.authors && CATALOG.authors[payload.textgroup])
+        const _canonicalAuthor = (CATALOG && CATALOG.author_aliases && CATALOG.author_aliases[payload.textgroup])
             || payload.textgroup;
+        const _authorName = (CATALOG && CATALOG.authors && CATALOG.authors[_canonicalAuthor])
+            || _canonicalAuthor;
         const _workTitle = (CATALOG && CATALOG.works && CATALOG.works[_labelWorkKey]
             && CATALOG.works[_labelWorkKey].title) || payload.work;
         const _workAnchor = "work-" + _labelWorkKey.replace(/[^A-Za-z0-9_-]+/g, "-");
         const _authorUrl = new URL(window.location.pathname, window.location.origin);
         _authorUrl.searchParams.set("collections", "1");
-        _authorUrl.searchParams.set("author", payload.textgroup);
+        _authorUrl.searchParams.set("author", _canonicalAuthor);
         const _authorHref = _authorUrl.pathname + _authorUrl.search;
         const _contextLabel = document.getElementById("frame-context-label");
         const _authorLink = document.createElement("a");
@@ -3879,6 +3883,17 @@ function renderTreebankColumn(container, activeEditionMeta, payload) {
         if ((window.__tbMode || 'text') === 'tree') {
             // Tree mode: toggle which annotation rows appear in the word grid
             const gridLabels = { translit:'Translit', lemma:'Lemma', relation:'Relation', pos:'POS', morph:'Morph', gloss:'Gloss' };
+            const literalToggle = document.createElement('button');
+            literalToggle.type = 'button';
+            literalToggle.className = 'tb-vis-btn' + (window.__tbRowVis.literal ? ' tb-vis-on' : '');
+            literalToggle.textContent = 'Literal';
+            literalToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.__tbRowVis.literal = !window.__tbRowVis.literal;
+                literalToggle.classList.toggle('tb-vis-on', window.__tbRowVis.literal);
+                container.classList.toggle('tb-hide-literal', !window.__tbRowVis.literal);
+            });
+            visBar.appendChild(literalToggle);
             const mkGridToggle = (key) => {
                 const on = window.__tbGridRows[key] !== false;
                 const b = document.createElement('button');
@@ -4043,6 +4058,16 @@ function renderTreebankColumn(container, activeEditionMeta, payload) {
 
             // ── View mode: 'tree' = full annotation grid + collapsible dependency tree; 'text' = interlinear rows ──
             if (tbMode === 'tree') {
+                // Keep the sentence-level literal translation with the
+                // dependency analysis. Previously it was constructed only
+                // in Text mode, even when the shard contained the data.
+                if (sent.literal) {
+                    const litWords = tbTokeniseLiteral(sent.literal);
+                    const litRow = document.createElement('div');
+                    litRow.className = 'tb-literal-row';
+                    litRow.innerHTML = `<span class="tb-trans-label">Literal</span> ${tbLiteralHtml(litWords)}`;
+                    block.appendChild(litRow);
+                }
                 tbRenderGrid(block, sent);   // grid: every annotation as a row, one column per word (replaces interlinear)
                 tbRenderTree(block, sent);   // collapsible dependency syntax tree below the grid
              } else {

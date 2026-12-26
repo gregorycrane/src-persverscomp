@@ -51,7 +51,7 @@ def parse_book_chapter_section_tei(path):
             n_val = (node.get('n') or '').strip()
             if subtype == 'book' and n_val:
                 book, chapter = n_val, None
-            elif subtype == 'chapter' and n_val:
+            elif subtype in ('chapter', 'letter') and n_val:
                 chapter = n_val
             elif subtype == 'section' and n_val and book and chapter:
                 s_elements = (node.findall('.//{http://www.tei-c.org/ns/1.0}s')

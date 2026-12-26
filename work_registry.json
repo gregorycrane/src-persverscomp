@@ -4377,11 +4377,12 @@
         "parse_mode": "poetry_cards",
         "lineno_sigil": "M."
       },
-      "wilam14-grc2": {
+      "wilam1914-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.wilam1914-grc2.xml",
-        "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
+        "label": "Greek (U. von Wilamowitz, 1914; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -4419,6 +4420,19 @@
         "source_version": "hermann1852-grc2",
         "source_certainty": "inferred_same_publication",
         "source_note": "Creator and publication year match the registered source edition; verify against the original volume when available."
+      },
+      "wilam1914-appcrit-lat1": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg001/tlg0085.tlg001.wilam1914-appcrit-lat1.xml",
+        "label": "Textual notes (U. von Wilamowitz, 1914; Latin and Greek; page-image reviewed)",
+        "class": "commentary-text",
+        "parse_mode": "line_commentary",
+        "lineno_sigil": "Wil.",
+        "anchor_axis": "corresp",
+        "reference_sigil": "Wil.",
+        "show_reference_line": false,
+        "source_version": "wilam1914-grc2",
+        "source_certainty": "inferred_same_publication",
+        "source_note": "The textual notes and Greek text were transcribed from the same 1914 Wilamowitz edition and reviewed against its page images."
       }
     },
     "translations": {
@@ -4511,7 +4525,7 @@
     },
     "treebanks": {
       "perseus-tb-grc1": {
-        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg001.perseus-grc2.tb.xml",
+        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg001.perseus-grc2.tb-enriched.xml",
         "label": "Treebank (Perseus AGDT) (OCR draft)",
         "class": "treebank-text",
         "parse_mode": "agdt_xml",
@@ -4562,6 +4576,7 @@
         "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -4675,7 +4690,7 @@
     },
     "treebanks": {
       "perseus-tb-grc1": {
-        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg002.perseus-grc2.tb.xml",
+        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg002.perseus-grc2.tb-enriched.xml",
         "label": "Treebank (Perseus AGDT) (OCR draft)",
         "class": "treebank-text",
         "parse_mode": "agdt_xml",
@@ -4726,6 +4741,7 @@
         "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -4899,6 +4915,7 @@
         "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -5021,7 +5038,7 @@
     },
     "treebanks": {
       "perseus-tb-grc1": {
-        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg004.perseus-grc2.tb.xml",
+        "path": "/Users/gcrane/github/gAGDT/data/xml/tlg0085.tlg004.perseus-grc2.tb-enriched.xml",
         "label": "Treebank (Perseus AGDT) (OCR draft)",
         "class": "treebank-text",
         "parse_mode": "agdt_xml",
@@ -5072,6 +5089,7 @@
         "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -5257,6 +5275,7 @@
         "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -5447,6 +5466,7 @@
         "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
+        "card_anchor": "corresp",
         "lineno_sigil": "Wil."
       },
       "wecklein1885-grc2": {
@@ -76688,11 +76708,26 @@
     "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
     "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
   },
+  "phi1017.phi013": {
+    "textgroup": "phi1017", "work": "phi013", "title": "De Beneficiis / On Benefits",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/phi1017/phi013/phi1017.phi013.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1935)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"aubrey1887-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/phi1017/phi013/phi1017.phi013.aubrey1887-eng1.xml", "label": "English (Aubrey Stewart, 1887; 1912 reprint; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not Stewart's historical source text; Stewart states that his translation followed Gertz's Berlin 1876 edition."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
+    "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
   "phi1017.phi014": {
     "textgroup": "phi1017", "work": "phi014", "title": "De Clementia / Of Clemency",
     "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/phi1017/phi014/phi1017.phi014.perseus-lat2.xml", "label": "Latin (J. W. Basore, 1928)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
     "translations": {"aubrey1889-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/phi1017/phi014/phi1017.phi014.aubrey1889-eng1.xml", "label": "English (Aubrey Stewart, 1889; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "alignment_reference", "source_note": "Section boundaries were aligned directly to this canonical Latin edition for parallel display. It is an alignment reference, not an identification of Aubrey Stewart's historical source text; the 1889 volume does not explicitly name a single base edition."}},
     "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": true,
     "unit_labels": {"book": "Book", "chapter": "Chapter", "section": "Section"}
+  },
+  "phi1017.phi015": {
+    "textgroup": "phi1017", "work": "phi015", "title": "Ad Lucilium Epistulae Morales / Moral Letters to Lucilius",
+    "author": "Lucius Annaeus Seneca the Younger",
+    "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/phi1017/phi015/phi1017.phi015.perseus-lat2.xml", "label": "Latin (R. M. Gummere, 1917-1925)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
+    "translations": {"gummere1917-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/phi1017/phi015/phi1017.phi015.gummere1917-eng1.xml", "label": "English (R. M. Gummere, volume I, 1917; corrected digital transcription)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "explicit", "source_note": "The Latin text and English translation were printed on facing pages in Gummere's bilingual Loeb volume. This installation contains English letters 1-65 and aligns all 725 numbered sections directly to the corresponding canonical Latin hierarchy."}},
+    "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": false,
+    "unit_labels": {"book": "Book", "chapter": "Letter", "section": "Section"}
   }
 }

@@ -15,7 +15,7 @@ PARTITIONED_TABLES = ["alignment_grid", "text_segments", "treebank_sentences",
                        "treebank_tokens", "metrical_lines", "place_references",
                        "edition_chapter_order"]
 
-WHOLESALE_TABLES = ["text_units", "treebank_speakers", "token_alignments",
+WHOLESALE_TABLES = ["text_units", "treebank_doc_credits", "treebank_speakers", "token_alignments",
                      "edition_line_alignments"]
 
 ALL_TABLES = PARTITIONED_TABLES + WHOLESALE_TABLES
@@ -188,6 +188,7 @@ def split_corpus_by_work(monolith_path, out_root, only_work_keys=None):
     AUTHOR_NAMES = {
         "phi1348": "Suetonius",
         "phi0620": "Propertius",
+        "phi1017": "Lucius Annaeus Seneca the Younger",
 
         "ariosto": "Ludovico Ariosto",
         "boeckh1858": "August Boeckh",
@@ -210,6 +211,9 @@ def split_corpus_by_work(monolith_path, out_root, only_work_keys=None):
         "tlg0086": "Aristotle",
         "tlg2045": "Nonnus",
     }
+    # CTS inherited two textgroup identifiers for Seneca the Younger. Keep
+    # every work URN intact, but present both groups as one author.
+    AUTHOR_ALIASES = {"stoa0255": "phi1017"}
 
     # Corpus extensions may carry their canonical author label in the work
     # registry.  Merge those labels into the catalog instead of requiring a
@@ -303,13 +307,14 @@ def split_corpus_by_work(monolith_path, out_root, only_work_keys=None):
         try:
             catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            catalog = {"works": {}, "authors": AUTHOR_NAMES}
+            catalog = {"works": {}, "authors": AUTHOR_NAMES, "author_aliases": AUTHOR_ALIASES}
             incremental = False
             works = all_works
         catalog.setdefault("works", {})
         catalog["authors"] = AUTHOR_NAMES
+        catalog["author_aliases"] = AUTHOR_ALIASES
     else:
-        catalog = {"works": {}, "authors": AUTHOR_NAMES}
+        catalog = {"works": {}, "authors": AUTHOR_NAMES, "author_aliases": AUTHOR_ALIASES}
 
     for tg, wk in [(w["textgroup"], w["work"]) for w in works]:
         work_key = f"{tg}.{wk}"
