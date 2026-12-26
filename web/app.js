@@ -504,6 +504,8 @@
 let CATALOG = null;
 const SHARD_CACHE = new Map();   // workKey -> sql.js Database
 const SHARD_INFLIGHT = new Map(); // workKey -> Promise (dedupe concurrent loads)
+const IIIF_MANIFEST_CACHE = new Map(); // manifest URL -> parsed Presentation API payload
+const IIIF_CANVAS_STATE = new Map();   // column + manuscript -> selected canvas index
 
 const DATA_DIR = "site/data";
 
@@ -1761,7 +1763,8 @@ let activeWorkKey = "tlg0003.tlg001";
                 commentary: document.createElement("optgroup"),
                 scholia: document.createElement("optgroup"),
                 treebank: document.createElement("optgroup"),
-                metrical: document.createElement("optgroup")
+                metrical: document.createElement("optgroup"),
+                manuscript: document.createElement("optgroup")
             };
             
             categories.edition.label = "Critical Editions";
@@ -1771,6 +1774,7 @@ let activeWorkKey = "tlg0003.tlg001";
             categories.scholia.label = "Scholia";
             categories.treebank.label = "Treebanks";
             categories.metrical.label = "Metrical Analysis";
+            categories.manuscript.label = "Manuscripts (IIIF)";
 
             validEditions.forEach(([canonicalId, meta]) => {
                 const opt = document.createElement("option");
@@ -2637,8 +2641,8 @@ function initializeRoutingFromURL() {
         const leftMeta  = TEXT_REGISTRY[columnEditions[leftPrefix]];
         const rightMeta = TEXT_REGISTRY[columnEditions[rightPrefix]];
         if (!leftMeta || !rightMeta) { console.log("[diff] bail: missing TEXT_REGISTRY meta", leftPrefix, rightPrefix); return; }
-        if (leftMeta.doc_type  === 'treebank' || leftMeta.doc_type  === 'metrical') { console.log("[diff] bail: left is treebank/metrical"); return; }
-        if (rightMeta.doc_type === 'treebank' || rightMeta.doc_type === 'metrical') { console.log("[diff] bail: right is treebank/metrical"); return; }
+        if (['treebank', 'metrical', 'manuscript'].includes(leftMeta.doc_type)) { console.log("[diff] bail: left is a non-text layer"); return; }
+        if (['treebank', 'metrical', 'manuscript'].includes(rightMeta.doc_type)) { console.log("[diff] bail: right is a non-text layer"); return; }
 
         const leftCol  = document.getElementById(`content_${leftPrefix}`);
         const rightCol = document.getElementById(`content_${rightPrefix}`);
@@ -4348,6 +4352,193 @@ function renderTreebankColumn(container, activeEditionMeta, payload) {
         }
     }
 
+    function iiifLabel(value, fallback = '') {
+        if (typeof value === 'string') return value;
+        if (!value || typeof value !== 'object') return fallback;
+        const preferred = value.en || value.none || value['@value'];
+        if (Array.isArray(preferred)) return preferred[0] || fallback;
+        if (typeof preferred === 'string') return preferred;
+        const first = Object.values(value).find(v => typeof v === 'string' || Array.isArray(v));
+        return Array.isArray(first) ? (first[0] || fallback) : (first || fallback);
+    }
+
+    function iiifImageRecord(canvas, index) {
+        // Presentation 2: sequences[].canvases[].images[].resource
+        // Presentation 3: items[].items[].items[].body
+        const body = canvas.images?.[0]?.resource
+            || canvas.items?.[0]?.items?.[0]?.body
+            || {};
+        const rawService = Array.isArray(body.service) ? body.service[0] : body.service;
+        const serviceId = rawService && (rawService.id || rawService['@id']);
+        const directId = body.id || body['@id'];
+        const imageUrl = serviceId
+            ? `${String(serviceId).replace(/\/$/, '')}/full/1200,/0/default.jpg`
+            : directId;
+        return {
+            id: canvas.id || canvas['@id'] || `canvas-${index}`,
+            label: iiifLabel(canvas.label, `Canvas ${index + 1}`),
+            imageUrl,
+            width: body.width || canvas.width,
+            height: body.height || canvas.height,
+        };
+    }
+
+    function iiifCanvases(manifest) {
+        const source = manifest.sequences?.[0]?.canvases || manifest.items || [];
+        return source.map(iiifImageRecord).filter(canvas => canvas.imageUrl);
+    }
+
+    function iiifMappedCanvasId(meta, payload) {
+        const mappings = Array.isArray(meta.line_map) ? meta.line_map : [];
+        if (!mappings.length) return null;
+        const match = String(payload.chapter || '').match(/\d+/);
+        if (!match) return null;
+        const line = Number(match[0]);
+        const mapping = mappings.find(item => line >= Number(item.start) && line <= Number(item.end));
+        return mapping && mapping.canvas_id;
+    }
+
+    async function renderIIIFManuscriptColumn(container, meta, payload) {
+        const prefix = container.id.replace('content_', '');
+        setTranslitControlVisible(prefix, false);
+        container.innerHTML = '<p class="iiif-loading">Loading IIIF manifest…</p>';
+
+        try {
+            let manifest = IIIF_MANIFEST_CACHE.get(meta.manifest_url);
+            if (!manifest) {
+                const response = await fetch(meta.manifest_url);
+                if (!response.ok) throw new Error(`Manifest request returned ${response.status}`);
+                manifest = await response.json();
+                IIIF_MANIFEST_CACHE.set(meta.manifest_url, manifest);
+            }
+            const canvases = iiifCanvases(manifest);
+            if (!canvases.length) throw new Error('No image canvases were found in the manifest');
+
+            const stateKey = `${prefix}:${meta.short_id}`;
+            const mappedId = iiifMappedCanvasId(meta, payload);
+            const requestedId = mappedId || meta.initial_canvas_id;
+            let initialIndex = canvases.findIndex(canvas => canvas.id === requestedId);
+            if (initialIndex < 0 && meta.initial_canvas_label) {
+                initialIndex = canvases.findIndex(canvas => canvas.label === meta.initial_canvas_label);
+            }
+            if (initialIndex < 0) initialIndex = 0;
+            let currentIndex = IIIF_CANVAS_STATE.has(stateKey)
+                ? IIIF_CANVAS_STATE.get(stateKey)
+                : initialIndex;
+            if (mappedId) currentIndex = initialIndex;
+            currentIndex = Math.max(0, Math.min(canvases.length - 1, currentIndex));
+
+            container.innerHTML = '';
+            const viewer = document.createElement('section');
+            viewer.className = 'iiif-viewer';
+
+            const heading = document.createElement('div');
+            heading.className = 'iiif-heading';
+            const title = document.createElement('strong');
+            title.textContent = `${meta.siglum || 'MS'} · ${meta.shelfmark || iiifLabel(manifest.label, meta.label)}`;
+            const repository = document.createElement('span');
+            repository.textContent = meta.repository || '';
+            heading.append(title, repository);
+
+            const toolbar = document.createElement('div');
+            toolbar.className = 'iiif-toolbar';
+            const previous = document.createElement('button');
+            previous.type = 'button';
+            previous.textContent = '← Previous folio';
+            const select = document.createElement('select');
+            select.setAttribute('aria-label', 'Manuscript folio');
+            canvases.forEach((canvas, index) => {
+                const option = document.createElement('option');
+                option.value = String(index);
+                option.textContent = canvas.label;
+                select.appendChild(option);
+            });
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.textContent = 'Next folio →';
+            const zoomOut = document.createElement('button');
+            zoomOut.type = 'button';
+            zoomOut.textContent = '−';
+            zoomOut.title = 'Zoom out';
+            const fit = document.createElement('button');
+            fit.type = 'button';
+            fit.textContent = 'Fit';
+            const zoomIn = document.createElement('button');
+            zoomIn.type = 'button';
+            zoomIn.textContent = '+';
+            zoomIn.title = 'Zoom in';
+            toolbar.append(previous, select, next, zoomOut, fit, zoomIn);
+
+            const viewport = document.createElement('div');
+            viewport.className = 'iiif-image-viewport';
+            const image = document.createElement('img');
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            viewport.appendChild(image);
+
+            const links = document.createElement('div');
+            links.className = 'iiif-links';
+            const manifestLink = document.createElement('a');
+            manifestLink.href = meta.manifest_url;
+            manifestLink.target = '_blank';
+            manifestLink.rel = 'noopener noreferrer';
+            manifestLink.textContent = 'IIIF manifest';
+            links.appendChild(manifestLink);
+            if (meta.viewer_url) {
+                const viewerLink = document.createElement('a');
+                viewerLink.href = meta.viewer_url;
+                viewerLink.target = '_blank';
+                viewerLink.rel = 'noopener noreferrer';
+                viewerLink.textContent = 'Open in Biblissima';
+                links.appendChild(viewerLink);
+            }
+
+            let zoom = 100;
+            function updateCanvas(index) {
+                currentIndex = Math.max(0, Math.min(canvases.length - 1, Number(index)));
+                IIIF_CANVAS_STATE.set(stateKey, currentIndex);
+                const canvas = canvases[currentIndex];
+                select.value = String(currentIndex);
+                image.src = canvas.imageUrl;
+                image.alt = `${meta.label}, ${canvas.label}`;
+                image.style.width = `${zoom}%`;
+                previous.disabled = currentIndex === 0;
+                next.disabled = currentIndex === canvases.length - 1;
+            }
+            previous.addEventListener('click', () => updateCanvas(currentIndex - 1));
+            next.addEventListener('click', () => updateCanvas(currentIndex + 1));
+            select.addEventListener('change', () => updateCanvas(select.value));
+            zoomOut.addEventListener('click', () => {
+                zoom = Math.max(50, zoom - 25);
+                image.style.width = `${zoom}%`;
+            });
+            fit.addEventListener('click', () => {
+                zoom = 100;
+                image.style.width = '100%';
+            });
+            zoomIn.addEventListener('click', () => {
+                zoom = Math.min(400, zoom + 25);
+                image.style.width = `${zoom}%`;
+            });
+
+            viewer.append(heading, toolbar, viewport, links);
+            container.appendChild(viewer);
+            updateCanvas(currentIndex);
+        } catch (error) {
+            container.innerHTML = '';
+            const failure = document.createElement('div');
+            failure.className = 'iiif-error';
+            failure.textContent = `Unable to load the IIIF view: ${error.message}. `;
+            const link = document.createElement('a');
+            link.href = meta.viewer_url || meta.manifest_url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Open the manuscript externally';
+            failure.appendChild(link);
+            container.appendChild(failure);
+        }
+    }
+
     function renderMetricalColumn(container, activeEditionMeta, payload) {
         const wKey  = activeWorkKey;
         const vid   = activeEditionMeta.short_id;
@@ -4976,6 +5167,10 @@ function renderTreebankColumn(container, activeEditionMeta, payload) {
             }
             if (activeEditionMeta && activeEditionMeta.doc_type === 'metrical') {
                 renderMetricalColumn(targetContainer, activeEditionMeta, payload);
+                return;
+            }
+            if (activeEditionMeta && activeEditionMeta.doc_type === 'manuscript') {
+                renderIIIFManuscriptColumn(targetContainer, activeEditionMeta, payload);
                 return;
             }
             

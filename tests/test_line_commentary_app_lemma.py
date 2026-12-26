@@ -46,3 +46,28 @@ def test_appcrit_bins_by_reference_but_displays_both_lines(tmp_path: Path):
     assert "H. 1525" in html
     assert "Smyth 1558" in html
     assert "ἀχέων" in html
+
+
+def test_textual_note_classes_are_preserved_as_badges(tmp_path: Path):
+    source = tmp_path / "classified-notes.xml"
+    source.write_text(
+        """<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <div type="commentary"><div type="textpart" subtype="commline" n="1"
+          corresp="urn:cts:greekLit:tlg0085.tlg001.wilam1914-grc2:1">
+          <p><note type="actio" n="1">Stage action.</note></p>
+        </div><div type="textpart" subtype="commline" n="3"
+          corresp="urn:cts:greekLit:tlg0085.tlg001.wilam1914-grc2:3">
+          <p><note type="variant" n="3">A corrected reading.</note></p>
+        </div></div></body></text></TEI>""",
+        encoding="utf-8",
+    )
+    intervals = {"1": [{"book": "1", "start_line": 1, "end_line": 20, "label": "1-20"}]}
+    parsed = parse_line_commentary_tei(str(source), intervals)
+    html = parsed["1"]["1-20"]["1"]
+
+    assert 'class="comm-note-type comm-note-type-actio"' in html
+    assert 'data-note-type="actio">actio</span>' in html
+    assert 'class="comm-note-type comm-note-type-variant"' in html
+    assert 'data-note-type="variant">variant</span>' in html
+    assert "Stage action." in html
+    assert "A corrected reading." in html

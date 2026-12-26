@@ -23,6 +23,8 @@ from pipeline.core.storage import init_storage_engine
 from pipeline.reconstitute import reconstitute_monolith
 from pipeline import sharding, index_builder, experimental_collections
 
+MANUSCRIPT_REGISTRY_PATH = Path(__file__).parent.parent / "manuscript_registry.json"
+
 _CORE_DIR = Path(__file__).parent / "core"
 _CORE_FILES = [_CORE_DIR / "xml_utils.py", _CORE_DIR / "storage.py",
                _CORE_DIR / "canonical_intervals.py", _CORE_DIR / "alignment.py"]
@@ -127,7 +129,7 @@ def dep_paths_for(work_key: str, meta: dict) -> list:
     docstring for why the previous version of this function using
     meta.get("doc_type") never matched anything real).
     """
-    paths = [WORK_REGISTRY_PATH, *_CORE_FILES]
+    paths = [WORK_REGISTRY_PATH, MANUSCRIPT_REGISTRY_PATH, *_CORE_FILES]
     parser_files = set()
 
     def _add_path(value):

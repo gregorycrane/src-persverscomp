@@ -69,6 +69,26 @@ def parse_line_commentary_tei(path, master_intervals, lineno_sigil=None,
         ebk = iv["book"] if iv else bk
         buffer_map.setdefault((ebk, label), []).append(html)
 
+    def _note_type_badge(note_el):
+        """Render a TEI note classification without changing note content.
+
+        Textual-note editions use ``note/@type`` for editorially useful
+        classes such as ``variant``, ``testimonia``, ``numeri``, and
+        ``actio``.  Keep the original value in ``data-note-type`` and use a
+        normalized token only for CSS targeting.
+        """
+        if note_el is None or note_el.tag.split("}")[-1] != "note":
+            return ""
+        raw_type = (note_el.get("type") or "").strip()
+        if not raw_type:
+            return ""
+        css_type = re.sub(r"[^a-z0-9_-]+", "-", raw_type.lower()).strip("-") or "other"
+        label = raw_type.replace("_", " ").replace("-", " ")
+        return (
+            f'<span class="comm-note-type comm-note-type-{escape(css_type)}" '
+            f'data-note-type="{escape(raw_type)}">{escape(label)}</span>'
+        )
+
     def _render_lemma_note(lemma_el, note_el):
         """Render one lemma+comment pair. Factored out of _render_p so the
         bare-<seg> case below (commline divs with no <p> wrapper at all --
@@ -85,7 +105,8 @@ def parse_line_commentary_tei(path, master_intervals, lineno_sigil=None,
             body = body.lstrip(". \u00a0").strip()
         if not (lemma_html or body):
             return ""
-        return f'<div class="comm-entry">{lemma_html}<span class="comm-note">{body}</span></div>'
+        badge = _note_type_badge(note_el)
+        return f'<div class="comm-entry">{lemma_html}{badge}<span class="comm-note">{body}</span></div>'
 
     def _render_bare_commline_pairs(commline_div):
         """CORRECTED after Wendel's Apollonius scholia showed real content
@@ -225,7 +246,7 @@ def parse_line_commentary_tei(path, master_intervals, lineno_sigil=None,
                 lemma_nodes.append(gc)
                 continue
             if (
-                (gtag == "note" and gc.get("type") == "commentary")
+                gtag == "note"
                 or (gtag == "seg" and gc.get("type") == "comment")
             ):
                 note_nodes.append(gc)
@@ -266,11 +287,13 @@ def parse_line_commentary_tei(path, master_intervals, lineno_sigil=None,
                         value = _inner_html(lemma)
                         if value:
                             pieces.append(f'<span class="lemma">{value}</span>')
-                elif ((ctag == "note" and child.get("type") == "commentary")
+                elif (ctag == "note"
                       or (ctag == "seg" and child.get("type") == "comment")):
                     value = _inner_html(child).lstrip(". \u00a0").strip()
                     if value:
-                        pieces.append(f'<span class="comm-note">{value}</span>')
+                        pieces.append(
+                            f'{_note_type_badge(child)}<span class="comm-note">{value}</span>'
+                        )
                 else:
                     value = extract_text_recursive(
                         child, strip_paragraphs=True, _nested=True
@@ -303,7 +326,8 @@ def parse_line_commentary_tei(path, master_intervals, lineno_sigil=None,
                 body = body[len(lemma_text):].lstrip(" :.\u00a0").strip()
         if not (lemma_html or body):
             return ""
-        return f'<div class="comm-entry">{lemma_html}<span class="comm-note">{body}</span></div>'
+        badge = _note_type_badge(note_el)
+        return f'<div class="comm-entry">{lemma_html}{badge}<span class="comm-note">{body}</span></div>'
 
     # Leading digit-run of an anchor string, e.g. "4" -> "4", "4_6" -> "4",
     # "117-253" -> "117". Used to decide which card a block belongs to; the

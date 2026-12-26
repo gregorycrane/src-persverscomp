@@ -19,6 +19,8 @@ from pathlib import Path
 from pipeline.config import WORKSPACE_DIR, BUILD_DIR, DB_PATH, SRC_DIR
 from tools.build_toc_metadata import build as build_toc_metadata
 
+MANUSCRIPT_REGISTRY_PATH = SRC_DIR / "manuscript_registry.json"
+
 
 def _merge_catalog_only_versions(structures, registries):
     """Add published overlay works and versions that live outside the monolith."""
@@ -43,6 +45,33 @@ def _merge_catalog_only_versions(structures, registries):
                 "source_certainty": version.get("source_certainty"),
                 "source_note": version.get("source_note"),
                 "translation_of": version.get("translation_of"),
+            }
+
+
+def _merge_manuscript_views(registries):
+    """Add IIIF manuscript views without pretending they are text editions.
+
+    These records deliberately live outside ``text_units``: they have no
+    aligned text payload.  The browser uses their manifest and optional
+    line-to-canvas map to render an image column alongside textual witnesses.
+    """
+    if not MANUSCRIPT_REGISTRY_PATH.exists():
+        return
+    source = json.loads(MANUSCRIPT_REGISTRY_PATH.read_text(encoding="utf-8"))
+    for work_key, manuscripts in source.items():
+        textgroup, work = work_key.split(".", 1)
+        for short_id, metadata in manuscripts.items():
+            safe_id = short_id.replace("-", "_").replace(".", "_")
+            canonical_id = f"{textgroup}_{work}_{safe_id}_manuscript"
+            registries[canonical_id] = {
+                "urn": metadata["manifest_url"],
+                "label": metadata["label"],
+                "class": "manuscript-view",
+                "textgroup": textgroup,
+                "work": work,
+                "short_id": short_id,
+                "doc_type": "manuscript",
+                **metadata,
             }
 
 def rebuild(conn=None):
@@ -232,6 +261,7 @@ def rebuild(conn=None):
         print("    → Check that the JSON files exist at the paths in WORK_REGISTRY.")
 
     _merge_catalog_only_versions(extracted_structures, extracted_registries)
+    _merge_manuscript_views(extracted_registries)
 
     # Serialize configurations directly into JS injection tokens
     struct_map_json      = json.dumps(extracted_structures)

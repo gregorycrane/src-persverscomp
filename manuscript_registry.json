@@ -1,0 +1,93 @@
+{
+  "tlg0085.tlg001": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710963/canvas/c366",
+      "initial_canvas_label": "Carta: 180r",
+      "line_map": []
+    }
+  },
+  "tlg0085.tlg002": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710841/canvas/c244",
+      "initial_canvas_label": "Carta: 119r",
+      "line_map": []
+    }
+  },
+  "tlg0085.tlg003": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710895/canvas/c298",
+      "initial_canvas_label": "Carta: 146r",
+      "line_map": []
+    }
+  },
+  "tlg0085.tlg004": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710945/canvas/c348",
+      "initial_canvas_label": "Carta: 171r",
+      "line_map": []
+    }
+  },
+  "tlg0085.tlg005": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710865/canvas/c268",
+      "initial_canvas_label": "Carta: 131r",
+      "line_map": []
+    }
+  },
+  "tlg0085.tlg006": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710874/canvas/c277",
+      "initial_canvas_label": "Carta: 135v",
+      "line_map": []
+    }
+  },
+  "tlg0085.tlg007": {
+    "laur-plut-32-9": {
+      "label": "Manuscript M — Laurentianus Plut. 32.9 (10th c.)",
+      "siglum": "M",
+      "repository": "Biblioteca Medicea Laurenziana",
+      "shelfmark": "Plut. 32.9",
+      "manifest_url": "https://cdm21059.contentdm.oclc.org/iiif/plutei:711140/manifest.json",
+      "viewer_url": "https://iiif.biblissima.fr/collections/manifest/1fdd391bd6dc0adca9472aea0d71aec3dc37e49a",
+      "initial_canvas_id": "https://cdm21059.contentdm.oclc.org/iiif/plutei:710922/canvas/c325",
+      "initial_canvas_label": "Carta: 159v",
+      "line_map": []
+    }
+  }
+}
