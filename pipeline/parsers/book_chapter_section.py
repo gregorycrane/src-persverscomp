@@ -4,7 +4,7 @@ import os
 import re
 from pipeline.core.xml_utils import NS, safe_parse, find_text_root, extract_text_recursive
 
-def parse_book_chapter_section_tei(path):
+def parse_book_chapter_section_tei(path, include_letter_title_notes=False):
     """Parses a strict book > chapter > section hierarchy where each level is
     its OWN <div type="textpart" subtype="book|chapter|section" n="..."> and
     a section's text is spread across one or more <s> sentences bundled
@@ -44,15 +44,16 @@ def parse_book_chapter_section_tei(path):
         if note.tag.split('}')[-1] == 'note' and note.get(xml_id)
     }
 
-    def walk(node, book, chapter):
+    def walk(node, book, chapter, chapter_head=None):
         tag = node.tag.split('}')[-1]
         if tag == 'div':
             subtype = node.get('subtype') or node.get('type')
             n_val = (node.get('n') or '').strip()
             if subtype == 'book' and n_val:
-                book, chapter = n_val, None
+                book, chapter, chapter_head = n_val, None, None
             elif subtype in ('chapter', 'letter') and n_val:
                 chapter = n_val
+                chapter_head = node.find('{http://www.tei-c.org/ns/1.0}head')
             elif subtype == 'section' and n_val and book and chapter:
                 s_elements = (node.findall('.//{http://www.tei-c.org/ns/1.0}s')
                               or node.findall('.//s'))
@@ -84,6 +85,20 @@ def parse_book_chapter_section_tei(path):
                         for block in blocks
                     )
                 sent_txt = re.sub(r'\s+', ' ', sent_txt).strip()
+                if include_letter_title_notes and n_val == '1':
+                    # A few Loeb letter titles carry printed footnote alerts.
+                    # The title is outside the section divs, so expose it at
+                    # the start of the first section without moving its TEI
+                    # anchor or duplicating the note body in the text.
+                    if chapter_head is not None and any(
+                        child.tag.split('}')[-1] == 'ref' for child in chapter_head
+                    ):
+                        heading = extract_text_recursive(
+                            chapter_head, strip_paragraphs=True,
+                            footnote_lookup=footnote_lookup,
+                        ).strip()
+                        if heading:
+                            sent_txt = f'<div class="letter-title-with-notes">{heading}</div> ' + sent_txt
                 if sent_txt:
                     bk_dict = data.setdefault(book, OrderedDict())
                     ch_dict = bk_dict.setdefault(chapter, OrderedDict())
@@ -92,7 +107,7 @@ def parse_book_chapter_section_tei(path):
                     else:
                         ch_dict[n_val] = sent_txt
         for child in node:
-            walk(child, book, chapter)
+            walk(child, book, chapter, chapter_head)
 
     walk(text_entry, None, None)
     return data

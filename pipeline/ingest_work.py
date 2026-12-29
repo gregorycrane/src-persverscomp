@@ -311,7 +311,10 @@ def ingest_editions_and_structure(conn, target_keys):
                 # bundle several <s> sentences under one <p> (e.g. Heike Monogatari).
                 # See parse_book_chapter_section_tei's docstring for why this can't
                 # just reuse parse_hierarchical_tei.
-                parsed = parse_book_chapter_section_tei(cfg["path"])
+                parsed = parse_book_chapter_section_tei(
+                    cfg["path"],
+                    include_letter_title_notes=cfg.get("include_letter_title_notes", False),
+                )
             elif p_mode == "speech_collection_sentences":
                 # Sentence-granular collection of speeches (e.g. Boeckh's
                 # Orationes): book=speech, chapter=paragraph, section=sentence,

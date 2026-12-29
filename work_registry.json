@@ -4910,9 +4910,9 @@
         "parse_mode": "poetry_cards",
         "lineno_sigil": "M."
       },
-      "wilam14-grc2": {
+      "wilam1914-grc2": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.wilam1914-grc2.xml",
-        "label": "Greek (U. von Wilamowitz, 1914) (OCR draft)",
+        "label": "Greek (U. von Wilamowitz, 1914; page-image reviewed)",
         "class": "greek-text",
         "parse_mode": "poetry_cards",
         "card_anchor": "corresp",
@@ -4934,6 +4934,19 @@
       }
     },
     "appcrits": {
+      "wilam1914-appcrit-lat1": {
+        "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.wilam1914-appcrit-lat1.xml",
+        "label": "Textual notes (U. von Wilamowitz, 1914; Latin and Greek; page-image reviewed)",
+        "class": "commentary-text",
+        "parse_mode": "line_commentary",
+        "lineno_sigil": "Wil.",
+        "anchor_axis": "corresp",
+        "reference_sigil": "Wil.",
+        "show_reference_line": false,
+        "source_version": "wilam1914-grc2",
+        "source_certainty": "inferred_same_publication",
+        "source_note": "The textual notes and Greek text were transcribed from the same 1914 Wilamowitz edition and reviewed against its page images."
+      },
       "hermann1852-appcrit-lat1": {
         "path": "/Users/gcrane/github/grcnewxml/data/tlg0085/tlg004/tlg0085.tlg004.hermann1852-appcrit-lat1.xml",
         "label": "Critical apparatus (Gottfried Hermann, 1852; Latin and Greek) (OCR draft)",
@@ -76726,7 +76739,7 @@
     "textgroup": "phi1017", "work": "phi015", "title": "Ad Lucilium Epistulae Morales / Moral Letters to Lucilius",
     "author": "Lucius Annaeus Seneca the Younger",
     "editions": {"perseus-lat2": {"path": "/Users/gcrane/github/canonical-latinLit/data/phi1017/phi015/phi1017.phi015.perseus-lat2.xml", "label": "Latin (R. M. Gummere, 1917-1925)", "class": "latin-text", "parse_mode": "book_chapter_section"}},
-    "translations": {"gummere1917-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/phi1017/phi015/phi1017.phi015.gummere1917-eng1.xml", "label": "English (R. M. Gummere, volume I, 1917; corrected digital transcription)", "class": "english-text", "parse_mode": "book_chapter_section", "source_version": "perseus-lat2", "source_certainty": "explicit", "source_note": "The Latin text and English translation were printed on facing pages in Gummere's bilingual Loeb volume. This installation contains English letters 1-65 and aligns all 725 numbered sections directly to the corresponding canonical Latin hierarchy."}},
+    "translations": {"gummere1917to1925-eng1": {"path": "/Users/gcrane/github/grcnewxml/data/phi1017/phi015/phi1017.phi015.gummere1917to1925-eng1.xml", "label": "English (R. M. Gummere, volumes I–III, 1917–1925; reviewed)", "class": "english-text", "parse_mode": "book_chapter_section", "include_letter_title_notes": true, "source_version": "perseus-lat2", "source_certainty": "aligned_by_citation", "source_note": "Complete letters 1–124 and all 2141 numbered sections. The canonical Latin supplies citation and section alignment, not a claim about the historical source edition of Gummere’s English. The combined TEI retains volume milestones, printed page breaks for volumes II–III, and English explanatory notes."}},
     "appcrits": {}, "commentaries": {}, "treebanks": {}, "strict_section_alignment": false,
     "unit_labels": {"book": "Book", "chapter": "Letter", "section": "Section"}
   }
